@@ -62,12 +62,47 @@
         context.fillRect(vertices[0][0] - 1.5, vertices[0][1] - 1.5, 3, 3);
     }
 
+    function perspectiveScene(mode) {
+        const edge = Math.max(18, Math.min(130, (width - 1180) * .2));
+        const count = width < 700 ? 2 : 4;
+        for (let side = 0; side < 2; side++) {
+            for (let index = 0; index < count; index++) {
+                const x = side ? width - edge - 22 : edge;
+                const y = height * (.18 + index * .21) + Math.sin(time * .3 + index) * 7;
+                const color = index % 2 ? colors.mint : colors.lavender;
+                if (mode === 'ai') {
+                    const vertices = [[x, y], [x + 23, y - 16], [x + 34, y + 17], [x + 7, y + 30]];
+                    path(vertices, color, .17, true);
+                    path([vertices[0], vertices[2]], color, .14);
+                    context.globalAlpha = .38; context.fillStyle = color;
+                    vertices.forEach(([vx, vy]) => context.fillRect(vx - 2, vy - 2, 4, 4));
+                } else if (mode === 'ui') {
+                    path([[x, y], [x + 28, y], [x + 28, y + 33], [x, y + 33]], color, .16, true);
+                    path([[x - 5, y + 8], [x + 34, y + 8]], color, .25);
+                    for (const [vx, vy] of [[x,y],[x+28,y+33]]) path([[vx-3,vy-3],[vx+3,vy-3],[vx+3,vy+3],[vx-3,vy+3]], color, .35, true);
+                } else if (mode === 'backend') {
+                    path([[x, y], [x + 26, y], [x + 26, y + 19], [x + 8, y + 19], [x + 8, y + 40]], color, .2);
+                    const offset = (time * 13 + index * 9) % 26;
+                    context.globalAlpha = .5; context.fillStyle = color; context.fillRect(x + offset, y - 1.5, 3, 3);
+                } else {
+                    path([[x + 9, y], [x, y + 8], [x + 9, y + 16]], color, .3);
+                    path([[x + 24, y], [x + 33, y + 8], [x + 24, y + 16]], color, .3);
+                    if (mode === 'tools') path([[x, y + 31], [x + 14 + 8 * Math.sin(time), y + 31]], color, .3);
+                    else path([[x + 13, y + 21], [x + 20, y - 5]], color, .23);
+                }
+            }
+        }
+        context.globalAlpha = 1;
+    }
+
     function draw() {
         if (!width || !height) return;
         context.setTransform(density, 0, 0, density, 0, 0);
         context.clearRect(0, 0, width, height);
         context.lineWidth = 1;
         context.lineJoin = 'round';
+        const mode = root.dataset.perspective || 'game';
+        if (mode !== 'game') { perspectiveScene(mode); return; }
         const horizon = height * .76;
         for (let i = -9; i <= 9; i++) {
             path([[width / 2 + i * 23, horizon], [width / 2 + i * 145, height + 20]], colors.line, .19);
@@ -150,6 +185,7 @@
     window.addEventListener('blur', () => { targetX = 0; targetY = 0; });
     window.addEventListener('resize', resize, { passive: true });
     document.addEventListener('portfolio:themechange', () => { readColors(); draw(); });
+    document.addEventListener('portfolio:perspectivechange', () => { readColors(); draw(); });
     document.addEventListener('portfolio:backgroundchange', syncMotion);
     document.addEventListener('visibilitychange', syncMotion);
     reduced.addEventListener('change', syncMotion);

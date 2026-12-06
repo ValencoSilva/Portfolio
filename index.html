@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-perspective="standard">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,7 @@
         <meta property="og:description" content="Software and game development portfolio by Valenco Guelere e Silva. Explore projects in C#, C++, Java, gameplay systems, AI and networking.">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
         <script src="assets/js/theme-init.js"></script>
         <link rel="stylesheet" href="assets/css/styles.css">
         <link rel="stylesheet" href="assets/css/gameplay-lab.css">
@@ -21,18 +21,21 @@
         <link rel="stylesheet" href="assets/css/projects.css">
         <link rel="stylesheet" href="assets/css/services.css">
         <link rel="stylesheet" href="assets/css/arcade.css">
+        <link rel="stylesheet" href="assets/css/perspectives.css">
         <script src="assets/js/locales.js" defer></script>
         <script src="assets/js/app.js" defer></script>
         <script src="assets/js/projects.js" defer></script>
         <script src="assets/js/background.js" defer></script>
         <script src="assets/js/engine-scene.js" defer></script>
         <script src="assets/js/service-config.js" defer></script>
-<script src="assets/js/project-data.js" defer></script>
-<script src="assets/js/search-core.js" defer></script>
-<script src="assets/js/services.js" defer></script>
-<script src="assets/js/games.js" defer></script>
+        <script src="assets/js/project-data.js" defer></script>
+        <script src="assets/js/search-core.js" defer></script>
+        <script src="assets/js/services.js" defer></script>
+        <script src="assets/js/games.js" defer></script>
         <script src="assets/js/arcade.js" defer></script>
         <script src="assets/js/gameplay-lab.js" defer></script>
+        <script src="assets/js/perspective-models.js" defer></script>
+        <script src="assets/js/perspectives.js" defer></script>
     </head>
     <body>
 <svg class="profile-icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -84,59 +87,140 @@
         </header>
         <main id="main" tabindex="-1">
             <section id="home" class="hero">
+                <div class="perspective-shell container" data-perspective-selector hidden>
+                    <div class="perspective-heading"><p data-i18n="mode_label" >Explore a different side</p><span aria-hidden="true">01 — 06</span></div>
+                    <div class="perspective-options" role="group" data-i18n-aria-label="mode_label" aria-label="Explore a different side"><button type="button" class="perspective-button" data-perspective="standard" aria-pressed="true"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-code"></use></svg><span data-i18n="mode_standard" >Standard</span></button><button type="button" class="perspective-button" data-perspective="game" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-gamepad"></use></svg><span data-i18n="mode_game" >Game dev</span></button><button type="button" class="perspective-button" data-perspective="ai" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-chip"></use></svg><span data-i18n="mode_ai" >AI</span></button><button type="button" class="perspective-button" data-perspective="backend" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-server"></use></svg><span data-i18n="mode_backend" >Backend</span></button><button type="button" class="perspective-button" data-perspective="ui" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-layout"></use></svg><span data-i18n="mode_ui" >UI/UX</span></button><button type="button" class="perspective-button" data-perspective="tools" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-tools"></use></svg><span data-i18n="mode_tools" >Developer tools</span></button></div>
+                    <p data-i18n="mode_hint" class="perspective-hint">Same developer. Different perspectives. Choose one.</p>
+                    <p class="sr-only" id="perspectiveStatus" role="status"></p>
+                </div>
                 <div class="container hero-grid">
                     <div class="hero-left">
+                        <div class="perspective-note" data-perspective-note hidden></div>
                         <span class="hero-kicker" data-i18n="chip_role">&gt; Software &amp; Game Developer</span>
-                        <h1 class="title-xxl"> <span data-i18n="hero_greeting">Hi, I’m</span>&nbsp;<span class="h-accent" id="heroName">Valenco Guelere e Silva</span> </h1>
+                        <h1 class="title-xxl"> <span data-i18n="hero_greeting">Hi, I’m</span> <span class="h-accent" id="heroName">Valenco Guelere e Silva</span> </h1>
                         <p class="muted" data-i18n="hero_blurb">I make programming fun, like challenging myself to make a game just using Notepad and Paint.</p>
                         <div class="actions"><a class="btn primary" href="#projects" data-i18n="cta_view_projects">View projects</a><a class="btn" href="#contact" data-i18n="cta_contact">Get in touch</a></div>
                         <div class="pills hero-pills"><span class="pill">C#</span><span class="pill">.NET</span><span class="pill">C++</span><span class="pill">Java</span><span class="pill">SQL</span></div>
                     </div>
-                    <aside class="gameplay-lab" id="movementLab" aria-labelledby="labTitle">
-                        <div class="lab-rings" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
-                        <header class="lab-header">
-                            <h2 id="labTitle" data-i18n="lab_title">Movement lab</h2>
-                            <button type="button" class="lab-settings" data-lab-settings aria-expanded="false" aria-controls="labTuning"><span aria-hidden="true">⚙</span> <span data-i18n="lab_physics">Physics</span></button>
-                        </header>
-                        <div class="lab-scene">
-                            <button type="button" class="lab-stage" data-lab-stage aria-label="Activate keyboard. A/D or arrows to move; Space/W to jump." data-i18n-aria-label="lab_stage_label">
-                                <canvas width="640" height="280" aria-hidden="true"></canvas>
-                            </button>
-                            <div class="lab-states" aria-label="Player states" data-i18n-aria-label="lab_states_label">
-                                <span data-lab-state="Idle" class="is-active">Idle</span><span aria-hidden="true">→</span><span data-lab-state="Run">Run</span><span aria-hidden="true">→</span><span data-lab-state="Jump">Jump</span><span aria-hidden="true">→</span><span data-lab-state="Fall">Fall</span>
+                    <div class="hero-workspace">
+                        <aside class="perspective-demo" id="demo-standard" data-demo="standard" aria-labelledby="demo-title-standard" hidden>
+                            <header class="demo-heading">
+                                <div><span class="demo-eyebrow">data-pipeline.js</span><h2 data-i18n="demo_standard_title" id="demo-title-standard">Data playground</h2></div>
+                                <svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-code"></use></svg>
+                            </header>
+                            <p data-i18n="demo_standard_desc" class="demo-description">Compose operations. Watch the data and code change together.</p>
+                            <div class="demo-data">
+                                <div class="demo-label"><span data-i18n="demo_input" >Input</span><button type="button" class="demo-link" data-pipeline-shuffle><span data-i18n="demo_shuffle" >New values</span></button></div>
+                                <div class="data-chips" data-pipeline-input></div>
                             </div>
-                            <div class="lab-controls">
-                                <button type="button" data-lab-move="-1" aria-label="Move left" data-i18n-aria-label="lab_left">←</button>
-                                <button type="button" data-lab-move="1" aria-label="Move right" data-i18n-aria-label="lab_right">→</button>
-                                <button type="button" class="lab-jump" data-lab-jump><span data-i18n="lab_jump">Jump</span><span aria-hidden="true">↑</span></button>
-                                <button type="button" class="lab-reset" data-lab-reset aria-label="Reset player" data-i18n-aria-label="lab_reset">↺</button>
+                            <div class="pipeline-operations" role="group" aria-label="Array operations" data-i18n-aria-label="demo_operations"><button type="button" data-operation="filter" aria-pressed="false">filter &gt; 5</button><button type="button" data-operation="map" aria-pressed="false">map × 2</button><button type="button" data-operation="sort" aria-pressed="false">sort ↑</button></div>
+                            <pre class="demo-code"><code data-pipeline-code></code></pre>
+                            <div class="demo-data">
+                                <div data-i18n="demo_output" class="demo-label">Output</div>
+                                <div class="data-chips data-result" data-pipeline-output aria-live="polite"></div>
                             </div>
-                        </div>
-                        <div class="lab-live" aria-label="Live logic and values" data-i18n-aria-label="lab_live_label">
-                            <div class="lab-rule-heading"><span data-i18n="lab_live">LIVE LOGIC</span><b data-lab-rule>Idle</b></div>
-                            <pre class="lab-live-code"><code data-lab-code>vx = approach(vx, 0, accel * dt);</code></pre>
-                            <div class="lab-values"><div><span>vx</span><b data-lab-vx>0 px/s</b></div><div><span>vy</span><b data-lab-vy>0 px/s</b></div><div><span data-i18n="lab_grounded">grounded</span><b data-lab-grounded>true</b></div></div>
-                            <details class="lab-full-code"><summary data-i18n="lab_all_rules">See all rules</summary>
-                                <div class="lab-code-lines">
-                                    <div data-lab-line="move"><span>01</span><code>vx = approach(vx,<br>  input * speed, accel * dt);</code></div>
-                                    <div data-lab-line="jump"><span>02</span><code>if (jump &amp;&amp; grounded)<br>  vy = -jumpForce;</code></div>
-                                    <div data-lab-line="gravity"><span>03</span><code>vy += gravity * dt;</code></div>
-                                    <div data-lab-line="position"><span>04</span><code>x += vx * dt;<br>y += vy * dt;</code></div>
-                                    <div data-lab-line="collision"><span>05</span><code>if (landed) {<br>  vy = 0; grounded = true;<br>}</code></div>
+                        </aside>
+                        <aside class="gameplay-lab" id="movementLab" data-demo="game" aria-labelledby="labTitle">
+                            <div class="lab-rings" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+                            <header class="lab-header"><h2 id="labTitle" data-i18n="lab_title">Movement lab</h2><button type="button" class="lab-settings" data-lab-settings aria-expanded="false" aria-controls="labTuning"><span aria-hidden="true">⚙</span> <span data-i18n="lab_physics">Physics</span></button></header>
+                            <div class="lab-scene">
+                                <button type="button" class="lab-stage" data-lab-stage aria-label="Activate keyboard. A/D or arrows to move; Space/W to jump." data-i18n-aria-label="lab_stage_label"> <canvas width="640" height="280" aria-hidden="true"></canvas> </button>
+                                <div class="lab-states" aria-label="Player states" data-i18n-aria-label="lab_states_label"><span data-lab-state="Idle" class="is-active">Idle</span><span aria-hidden="true">→</span><span data-lab-state="Run">Run</span><span aria-hidden="true">→</span><span data-lab-state="Jump">Jump</span><span aria-hidden="true">→</span><span data-lab-state="Fall">Fall</span></div>
+                                <div class="lab-controls"><button type="button" data-lab-move="-1" aria-label="Move left" data-i18n-aria-label="lab_left">←</button><button type="button" data-lab-move="1" aria-label="Move right" data-i18n-aria-label="lab_right">→</button><button type="button" class="lab-jump" data-lab-jump><span data-i18n="lab_jump">Jump</span><span aria-hidden="true">↑</span></button><button type="button" class="lab-reset" data-lab-reset aria-label="Reset player" data-i18n-aria-label="lab_reset">↺</button></div>
+                            </div>
+                            <div class="lab-live" aria-label="Live logic and values" data-i18n-aria-label="lab_live_label">
+                                <div class="lab-rule-heading"><span data-i18n="lab_live">LIVE LOGIC</span><b data-lab-rule>Idle</b></div>
+                                <pre class="lab-live-code"><code data-lab-code>vx = approach(vx, 0, accel * dt);</code></pre>
+                                <div class="lab-values">
+                                    <div><span>vx</span><b data-lab-vx>0 px/s</b></div>
+                                    <div><span>vy</span><b data-lab-vy>0 px/s</b></div>
+                                    <div><span data-i18n="lab_grounded">grounded</span><b data-lab-grounded>true</b></div>
                                 </div>
-                            </details>
-                        </div>
-                        <div class="lab-tuning" id="labTuning" data-lab-tuning hidden>
-                            <label for="labGravity"><span><span data-i18n="lab_gravity">Gravity</span><output for="labGravity" data-lab-gravity-value>1.0×</output></span><input id="labGravity" type="range" data-lab-gravity min="0.5" max="2" step="0.1" value="1"></label>
-                            <label for="labForce"><span><span data-i18n="lab_jump_force">Jump impulse</span><output for="labForce" data-lab-force-value>1.0×</output></span><input id="labForce" type="range" data-lab-force min="0.6" max="1.4" step="0.1" value="1"></label>
-                        </div>
-                        <p class="lab-event" data-lab-status role="status" aria-live="polite">A/D or arrows to move · Space/W to jump.</p>
-                    </aside>
+                                <details class="lab-full-code">
+                                    <summary data-i18n="lab_all_rules">See all rules</summary>
+                                    <div class="lab-code-lines">
+                                        <div data-lab-line="move"><span>01</span><code>vx = approach(vx,<br> input * speed, accel * dt);</code></div>
+                                        <div data-lab-line="jump"><span>02</span><code>if (jump &amp;&amp; grounded)<br> vy = -jumpForce;</code></div>
+                                        <div data-lab-line="gravity"><span>03</span><code>vy += gravity * dt;</code></div>
+                                        <div data-lab-line="position"><span>04</span><code>x += vx * dt;<br>y += vy * dt;</code></div>
+                                        <div data-lab-line="collision"><span>05</span><code>if (landed) {<br> vy = 0; grounded = true;<br>}</code></div>
+                                    </div>
+                                </details>
+                            </div>
+                            <div class="lab-tuning" id="labTuning" data-lab-tuning hidden><label for="labGravity"><span><span data-i18n="lab_gravity">Gravity</span><output for="labGravity" data-lab-gravity-value>1.0×</output></span><input id="labGravity" type="range" data-lab-gravity min="0.5" max="2" step="0.1" value="1"></label><label for="labForce"><span><span data-i18n="lab_jump_force">Jump impulse</span><output for="labForce" data-lab-force-value>1.0×</output></span><input id="labForce" type="range" data-lab-force min="0.6" max="1.4" step="0.1" value="1"></label></div>
+                            <p class="lab-event" data-lab-status role="status" aria-live="polite">A/D or arrows to move · Space/W to jump.</p>
+                        </aside>
+                        <aside class="perspective-demo" id="demo-ai" data-demo="ai" aria-labelledby="demo-title-ai" hidden>
+                            <header class="demo-heading">
+                                <div><span class="demo-eyebrow">linear-classifier.js</span><h2 data-i18n="demo_ai_title" id="demo-title-ai">Teach a classifier</h2></div>
+                                <svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-chip"></use></svg>
+                            </header>
+                            <p data-i18n="demo_ai_desc" class="demo-description">Mark examples A or B, then train a real linear classifier in your browser.</p>
+                            <div class="ai-toolbar"><label for="aiClass"><span data-i18n="demo_ai_class" >Class to add</span></label><select id="aiClass"><option value="0">A</option><option value="1">B</option></select></div>
+                            <div class="ai-plot" role="group" data-i18n-aria-label="demo_ai_plot" aria-label="Training examples" data-ai-plot></div>
+                            <div class="demo-actions"><button type="button" class="btn primary" data-ai-train><span data-i18n="demo_ai_train" >Train +40 epochs</span></button><button type="button" class="btn" data-ai-reset><span data-i18n="demo_reset" >Reset</span></button></div>
+                            <div class="demo-metrics">
+                                <div><span data-i18n="demo_ai_epochs" >Epochs</span><b data-ai-epochs>0</b></div>
+                                <div><span data-i18n="demo_ai_accuracy" >Training accuracy</span><b data-ai-accuracy>50%</b></div>
+                            </div>
+                            <pre class="demo-code"><code>p = sigmoid(w.x * x + w.y * y + b);</code></pre>
+                            <p data-i18n="demo_ai_note" class="demo-footnote">Colored cells show predictions; letters are your examples. Accuracy is measured on these examples, not on unseen data.</p>
+                        </aside>
+                        <aside class="perspective-demo" id="demo-backend" data-demo="backend" aria-labelledby="demo-title-backend" hidden>
+                            <header class="demo-heading">
+                                <div><span class="demo-eyebrow">request.http</span><h2 data-i18n="demo_backend_title" id="demo-title-backend">Inside a request</h2></div>
+                                <svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-server"></use></svg>
+                            </header>
+                            <p data-i18n="demo_backend_desc" class="demo-description">Follow the route from the endpoint to the response.</p>
+                            <div class="request-controls"><label for="demoRoute" class="sr-only"><span data-i18n="demo_backend_route" >Endpoint</span></label><select id="demoRoute"><option>GET /projects</option><option>GET /health</option><option>GET /missing</option></select><button type="button" class="btn primary" data-request-send><span data-i18n="demo_backend_send" >Send request</span></button></div>
+                            <ol class="request-stages">
+                                <li>Router</li>
+                                <li>Controller</li>
+                                <li>Repository</li>
+                                <li>JSON</li>
+                            </ol>
+                            <div class="response-heading"><span>response.json</span><b data-response-code>—</b></div>
+                            <pre class="response-body"><code data-response-body>{ "ready": true }</code></pre>
+                            <p class="demo-result" role="status" data-request-status></p>
+                            <p data-i18n="demo_backend_note" class="demo-footnote">Local API simulation. No external request or database write.</p>
+                        </aside>
+                        <aside class="perspective-demo" id="demo-ui" data-demo="ui" aria-labelledby="demo-title-ui" hidden>
+                            <header class="demo-heading">
+                                <div><span class="demo-eyebrow">component.css</span><h2 data-i18n="demo_ui_title" id="demo-title-ui">Component studio</h2></div>
+                                <svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-layout"></use></svg>
+                            </header>
+                            <p data-i18n="demo_ui_desc" class="demo-description">Adjust a real component and inspect the CSS behind it.</p>
+                            <div class="ui-controls"><label for="demoRadius"><span data-i18n="demo_ui_radius" >Corners</span><output id="radiusValue">18px</output><input id="demoRadius" type="range" min="0" max="28" value="18"></label><label for="demoSpace"><span data-i18n="demo_ui_space" >Spacing</span><output id="spaceValue">20px</output><input id="demoSpace" type="range" min="12" max="28" value="20"></label></div>
+                            <div class="ui-arrangement"><span><span data-i18n="demo_ui_layout" >Arrangement</span></span><button type="button" data-ui-layout="grid" aria-pressed="true"><span data-i18n="demo_ui_grid" >Grid</span></button><button type="button" data-ui-layout="list" aria-pressed="false"><span data-i18n="demo_ui_list" >List</span></button></div>
+                            <div class="ui-preview" data-ui-preview>
+                                <div class="ui-preview-card">
+                                    <div class="ui-preview-art" aria-hidden="true"><span></span><b></b><i></i></div>
+                                    <div><span class="demo-eyebrow"><span data-i18n="demo_ui_preview" >Preview</span></span><h3 data-i18n="demo_ui_card" >Your next idea</h3><p data-i18n="demo_ui_copy" >Small details. Better experiences.</p><button type="button" class="btn primary" data-ui-try><span data-i18n="demo_ui_button" >Try the button</span></button></div>
+                                </div>
+                            </div>
+                            <pre class="demo-code"><code data-ui-code></code></pre>
+                        </aside>
+                        <aside class="perspective-demo" id="demo-tools" data-demo="tools" aria-labelledby="demo-title-tools" hidden>
+                            <header class="demo-heading">
+                                <div><span class="demo-eyebrow">config.json</span><h2 data-i18n="demo_tools_title" id="demo-title-tools">JSON workbench</h2></div>
+                                <svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-tools"></use></svg>
+                            </header>
+                            <p data-i18n="demo_tools_desc" class="demo-description">Edit, validate and format. Real tools, running locally.</p>
+                            <div class="editor-heading"><label for="jsonSource"><span data-i18n="demo_tools_source" >JSON source</span></label><span aria-hidden="true">JSON · UTF-8</span></div>
+                            <textarea id="jsonSource" spellcheck="false" maxlength="8000" rows="8">{"developer":"Valenco","skills":["C#","C++","Java"],"curious":true}</textarea>
+                            <div class="demo-actions"><button type="button" class="btn primary" data-json-run><span data-i18n="demo_tools_run" >Validate &amp; format</span></button><button type="button" class="btn" data-json-break><span data-i18n="demo_tools_break" >Try an error</span></button><button type="button" class="demo-link" data-json-reset><span data-i18n="demo_reset" >Reset</span></button></div>
+                            <div class="tools-checks" aria-hidden="true"><span data-check="parse">01 parse</span><span data-check="format">02 format</span><span data-check="report">03 report</span></div>
+                            <p class="demo-result" data-json-status role="status"></p>
+                        </aside>
+                    </div>
                 </div>
             </section>
             <section id="about" aria-labelledby="aboutTitle">
                 <div class="container">
-                    <div class="section-title"><h2 id="aboutTitle" class="section-h" data-i18n="about_title">About</h2><div class="rule"></div></div>
+                    <div class="section-title">
+                        <h2 id="aboutTitle" class="section-h" data-i18n="about_title">About</h2>
+                        <div class="rule"></div>
+                    </div>
                     <div class="profile-layout">
                         <div class="profile-panel">
                             <div class="profile-caption" aria-hidden="true"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-person"></use></svg><span>developer.profile</span></div>
@@ -146,21 +230,44 @@
                         </div>
                         <div class="interest-panel">
                             <div class="profile-panel-heading"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-code"></use></svg><h3 data-i18n="focus_title">Areas of interest</h3></div>
+                            <p data-i18n="mode_interest_hint" class="interest-mode-hint">Select an area to explore its visual world and interactive lab.</p>
                             <ul class="focus-modules">
-                                <li class="focus-module focus-gameplay"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-gamepad"></use></svg><div><strong data-i18n="focus_gameplay">Gameplay programming</strong><p data-i18n="focus_gameplay_desc">Movement, rules and game states.</p></div></li>
-                                <li class="focus-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-code"></use></svg><span data-i18n="focus_software">Software development</span></li><li class="focus-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-web"></use></svg><span data-i18n="focus_webgame">Web &amp; games</span></li><li class="focus-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-server"></use></svg><span data-i18n="focus_backend">Backend</span></li><li class="focus-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-chip"></use></svg><span data-i18n="focus_ai">AI</span></li><li class="focus-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-tools"></use></svg><span data-i18n="focus_tools">Developer tools</span></li><li class="focus-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-layout"></use></svg><span data-i18n="focus_uiux">UI/UX</span></li>
+                                <li><button type="button" class="focus-module perspective-interest" data-perspective="game" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-gamepad"></use></svg><span data-i18n="mode_game" >Game dev</span><span aria-hidden="true">↗</span></button></li>
+                                <li><button type="button" class="focus-module perspective-interest" data-perspective="ai" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-chip"></use></svg><span data-i18n="mode_ai" >AI</span><span aria-hidden="true">↗</span></button></li>
+                                <li><button type="button" class="focus-module perspective-interest" data-perspective="backend" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-server"></use></svg><span data-i18n="mode_backend" >Backend</span><span aria-hidden="true">↗</span></button></li>
+                                <li><button type="button" class="focus-module perspective-interest" data-perspective="ui" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-layout"></use></svg><span data-i18n="mode_ui" >UI/UX</span><span aria-hidden="true">↗</span></button></li>
+                                <li><button type="button" class="focus-module perspective-interest" data-perspective="tools" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-tools"></use></svg><span data-i18n="mode_tools" >Developer tools</span><span aria-hidden="true">↗</span></button></li>
                             </ul>
                         </div>
                     </div>
                     <div class="technology-panel">
                         <div class="profile-panel-heading"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-cube"></use></svg><h3 data-i18n="stack_title">Technologies</h3></div>
-                        <ul class="stack-modules"><li class="stack-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-code"></use></svg><div><h4 data-i18n="stack_languages">Languages</h4><p>C# • C++ • Java • SQL</p></div></li>
-<li class="stack-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-cube"></use></svg><div><h4 data-i18n="stack_frameworks">Engines &amp; frameworks</h4><p>.NET • Unity • Unreal • Vulkan</p></div></li>
-<li class="stack-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-network"></use></svg><div><h4 data-i18n="stack_backend">Backend &amp; networking</h4><p>REST • TCP/UDP • Sockets</p></div></li>
-<li class="stack-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-database"></use></svg><div><h4 data-i18n="stack_databases">Databases</h4><p>SQL • MySQL</p></div></li>
-<li class="stack-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-tools"></use></svg><div><h4 data-i18n="stack_tools">Tools</h4><p>Git • GitHub • Jira • Trello</p></div></li>
-<li class="stack-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-workflow"></use></svg><div><h4 data-i18n="stack_workflow">Practices</h4><p data-i18n="workflow_values">Debugging · Documentation · Teamwork</p></div></li>
-</ul>
+                        <ul class="stack-modules">
+                            <li class="stack-module">
+                                <svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-code"></use></svg>
+                                <div><h4 data-i18n="stack_languages">Languages</h4><p>C# • C++ • Java • SQL</p></div>
+                            </li>
+                            <li class="stack-module">
+                                <svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-cube"></use></svg>
+                                <div><h4 data-i18n="stack_frameworks">Engines &amp; frameworks</h4><p>.NET • Unity • Unreal • Vulkan</p></div>
+                            </li>
+                            <li class="stack-module">
+                                <svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-network"></use></svg>
+                                <div><h4 data-i18n="stack_backend">Backend &amp; networking</h4><p>REST • TCP/UDP • Sockets</p></div>
+                            </li>
+                            <li class="stack-module">
+                                <svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-database"></use></svg>
+                                <div><h4 data-i18n="stack_databases">Databases</h4><p>SQL • MySQL</p></div>
+                            </li>
+                            <li class="stack-module">
+                                <svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-tools"></use></svg>
+                                <div><h4 data-i18n="stack_tools">Tools</h4><p>Git • GitHub • Jira • Trello</p></div>
+                            </li>
+                            <li class="stack-module">
+                                <svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-workflow"></use></svg>
+                                <div><h4 data-i18n="stack_workflow">Practices</h4><p data-i18n="workflow_values">Debugging · Documentation · Teamwork</p></div>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </section>

@@ -203,7 +203,7 @@
     }
 
     function resumeMotion() {
-        if (!model.player.grounded || Math.abs(model.player.vx) > .01 || model.landingTime > 0) wake();
+        if (jumpQueued || !model.player.grounded || Math.abs(model.player.vx) > .01 || model.landingTime > 0) wake();
     }
 
     stage.addEventListener('click', () => { stage.focus({ preventScroll: true }); setStatus('lab_keyboard'); });
@@ -256,6 +256,10 @@
     });
 
     document.addEventListener('portfolio:themechange', updateColors);
+    document.addEventListener('portfolio:perspectivechange', event => {
+        visible = event.detail.mode === 'game';
+        if (!visible) suspend(); else { updateColors(); resizeCanvas(); resumeMotion(); }
+    });
     document.addEventListener('portfolio:languagechange', () => { currentKey = ''; setStatus(lastStatus); tune(); draw(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden) suspend(); else resumeMotion(); });
     window.addEventListener('blur', clearInput);

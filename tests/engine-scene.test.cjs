@@ -78,3 +78,16 @@ test('reduced motion stays static, theme changes redraw colors, and mobile resiz
     h.reduced.matches = false; h.reduced.change();
     assert.equal(h.frames.size, 1);
 });
+
+test('perspectives redraw distinct geometry without waking a paused background', () => {
+    const h = scene({ paused: true });
+    const drawings = new Set();
+    for (const mode of ['standard', 'game', 'ai', 'backend', 'ui', 'tools']) {
+        h.root.dataset.perspective = mode;
+        h.events['portfolio:perspectivechange']();
+        drawings.add(JSON.stringify(h.points));
+        assert.equal(h.frames.size, 0);
+        assert.ok(h.points.length > 0);
+    }
+    assert.equal(drawings.size, 6);
+});

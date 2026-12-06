@@ -98,6 +98,34 @@ Plus Jakarta Sans and JetBrains Mono. Both light and dark themes use shared
 tokens, including the lab canvas. The decorative engine scene can be paused
 from the footer and automatically respects reduced-motion preferences.
 
+## Visual perspectives
+
+The hero selector and About interest buttons share six perspectives: Standard,
+Game dev, AI, Backend, UI/UX and Developer tools. Selection changes display type,
+palette, panel shapes, project layouts and background geometry. It does not
+filter or rewrite the portfolio. Light/dark and language stay independent.
+The chosen perspective is saved locally; a first visit starts in Standard.
+
+The hero lab changes with the perspective:
+
+- Standard composes real array filter, map and numeric sort operations.
+- Game dev keeps the existing movement lab and live physics rules.
+- AI trains logistic regression with batch gradient descent using visitor labels.
+  Accuracy refers only to the labeled training examples, not generalization.
+- Backend simulates local routing, controller and repository steps. It displays
+  real portfolio IDs, but does not make a request or write to the public API.
+- UI/UX adjusts a rendered component's radius, padding and grid/flex arrangement.
+- Developer tools parses and formats JSON without executing user input.
+
+The five new labs make no network calls and need no API keys. The existing
+semantic project search and public arcade records continue using Cloudflare.
+Animations respect the background pause and reduced-motion preferences. Hidden
+movement labs suspend; request-stage timers cancel when leaving the mode.
+Without JavaScript the selector stays hidden and the movement lab is the fallback.
+
+`assets/css/perspectives.css` owns the visual variants; `assets/js/perspectives.js`
+owns selection and UI wiring; `assets/js/perspective-models.js` owns computations.
+
 ## Tests
 
 With Node.js installed, run the built-in test runner:
