@@ -1,0 +1,38 @@
+/* Decorative engine scene stays behind the page and never intercepts input. */
+.site-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.background-ambient {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 96% 20%, var(--secondary-soft), transparent 34%),
+        radial-gradient(ellipse at 2% 82%, var(--secondary-soft), transparent 28%);
+    opacity: .65;
+}
+
+.engine-scene {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.background-toggle {
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text-dim);
+    background: var(--bg-soft);
+    font: 12px/1.4 var(--font-body);
+}
+
+@media (max-width: 800px) {
+    .background-ambient { opacity: .4; }
+}

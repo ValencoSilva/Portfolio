@@ -1,0 +1,297 @@
+/* Scene and live logic stay visible together in a compact notebook. */
+.gameplay-lab {
+    position:relative;
+    width:100%;
+    max-width:430px;
+    min-width:0;
+    justify-self:end;
+    border:1px solid var(--border);
+    border-radius:12px 12px 12px 4px;
+    background:var(--card);
+    box-shadow:5px 6px 0 var(--secondary-soft);
+}
+
+.gameplay-lab [hidden] {
+    display:none;
+}
+
+.lab-rings {
+    position:absolute;
+    left:-7px;
+    top:15px;
+    bottom:15px;
+    z-index:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-around;
+    pointer-events:none;
+}
+
+.lab-rings b {
+    width:13px;
+    height:5px;
+    border:1px solid var(--secondary);
+    border-radius:3px;
+    background:var(--bg);
+}
+
+.lab-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    padding:12px 13px;
+    border-bottom:1px solid var(--border);
+}
+
+.lab-header h2 {
+    margin:0;
+    font:700 13px/1.5 var(--font-body);
+}
+
+.lab-settings {
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:6px 8px;
+    border:1px solid var(--border);
+    border-radius:5px;
+    background:var(--bg-soft);
+    color:var(--secondary);
+    font-size:11px;
+}
+
+.lab-scene {
+    padding:10px;
+}
+
+.lab-stage {
+    display:block;
+    width:100%;
+    padding:0;
+    overflow:hidden;
+    border:0;
+    border-radius:5px;
+    background:var(--bg-soft);
+    text-align:initial;
+}
+
+.lab-stage canvas {
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:16/7;
+    image-rendering:pixelated;
+}
+
+.lab-states {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    padding:9px 0;
+    font:11px/1.4 var(--font-code);
+    color:var(--text-dim);
+}
+
+.lab-states [data-lab-state] {
+    padding:3px 6px;
+    border-radius:4px;
+}
+
+.lab-states .is-active {
+    color:var(--on-brand);
+    background:var(--brand);
+}
+
+.lab-states > [aria-hidden] {
+    color:var(--text-muted);
+}
+
+.lab-controls {
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.lab-controls button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-width:36px;
+    min-height:36px;
+    padding:7px 10px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    background:var(--bg-soft);
+    color:var(--text);
+    font:600 12px/1.4 var(--font-body);
+    touch-action:none;
+}
+
+.lab-controls button:active {
+    background:var(--secondary);
+    color:var(--bg);
+}
+
+.lab-controls .lab-jump {
+    background:var(--brand);
+    border-color:var(--brand);
+    color:var(--on-brand);
+}
+
+.lab-reset {
+    margin-left:auto;
+}
+
+.lab-live {
+    padding:11px 13px;
+    border-top:1px solid var(--border);
+}
+
+.lab-rule-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:6px;
+    font:10px/1.5 var(--font-code);
+    color:var(--secondary);
+}
+
+.lab-rule-heading b {
+    color:var(--brand);
+    font-weight:400;
+}
+
+.lab-live-code {
+    min-height:36px;
+    margin:8px 0 9px;
+    color:var(--text);
+    font:11px/1.65 var(--font-code);
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.lab-live-code code, .lab-code-lines code {
+    font:inherit;
+}
+
+.lab-values {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:6px;
+}
+
+.lab-values > div {
+    display:flex;
+    gap:6px;
+    font:10px/1.6 var(--font-code);
+    color:var(--text-dim);
+}
+
+.lab-values b {
+    color:var(--brand);
+    font-weight:400;
+    font-variant-numeric:tabular-nums;
+}
+
+.lab-full-code {
+    margin-top:10px;
+}
+
+.lab-full-code summary {
+    padding-block:3px;
+    color:var(--text-dim);
+    font:11px/1.5 var(--font-code);
+    cursor:pointer;
+}
+
+.lab-code-lines {
+    margin-top:10px;
+}
+
+.lab-code-lines > div {
+    display:grid;
+    grid-template-columns:19px 1fr;
+    gap:5px;
+    padding:5px;
+    border-left:2px solid transparent;
+    border-radius:4px;
+    color:var(--text-dim);
+    font:11px/1.6 var(--font-code);
+    overflow-wrap:anywhere;
+}
+
+.lab-code-lines > div > span {
+    color:var(--text-muted);
+}
+
+.lab-code-lines .is-executing {
+    border-left-color:var(--secondary);
+    background:var(--secondary-soft);
+    color:var(--text);
+}
+
+.lab-tuning {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    padding:15px 13px;
+    border-top:1px solid var(--border);
+    background:var(--bg-soft);
+}
+
+.lab-tuning label {
+    min-width:0;
+}
+
+.lab-tuning label > span {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:5px;
+    font-size:11px;
+}
+
+.lab-tuning output {
+    color:var(--brand);
+    font-variant-numeric:tabular-nums;
+}
+
+.lab-tuning input {
+    display:block;
+    width:100%;
+    margin:12px 0 0;
+    accent-color:var(--brand);
+}
+
+.lab-event {
+    min-height:36px;
+    margin:0;
+    padding:9px 13px;
+    border-top:1px solid var(--border);
+    color:var(--text-dim);
+    font:10px/1.7 var(--font-code);
+}
+
+@media (max-width:820px) {
+    .gameplay-lab {
+        justify-self:start;
+    }
+}
+
+@media (pointer:coarse) {
+    .lab-controls button, .lab-settings {
+        min-width:44px;
+        min-height:44px;
+    }
+    .lab-tuning input {
+        min-height:24px;
+    }
+    .lab-full-code summary {
+        padding-block:10px;
+    }
+}

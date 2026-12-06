@@ -1,0 +1,430 @@
+/* Shared line icons and compact profile modules. No icon font or emoji. */
+.profile-icon-defs {
+    position:absolute;
+    width:0;
+    height:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.profile-icon {
+    display:block;
+    width:24px;
+    height:24px;
+    flex-shrink:0;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.65;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.profile-layout {
+    display:grid;
+    grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);
+    gap:18px;
+    align-items:stretch;
+}
+
+.profile-panel, .interest-panel, .technology-panel, .work-panel, .reading-panel {
+    min-width:0;
+    padding:23px;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    background:var(--card);
+}
+
+.profile-panel {
+    display:flex;
+    flex-direction:column;
+}
+
+.profile-caption {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:18px;
+    color:var(--secondary);
+}
+
+.profile-caption .profile-icon {
+    width:21px;
+    height:21px;
+}
+
+.profile-caption span {
+    font:11px/1.5 var(--font-code);
+    color:var(--text-muted);
+}
+
+.profile-panel p {
+    color:var(--text-dim);
+    font-size:15px;
+    line-height:1.8;
+}
+
+.profile-socials {
+    margin-top:auto;
+    padding-top:4px;
+    gap:8px;
+}
+
+.profile-socials .btn {
+    min-height:38px;
+    padding:8px 10px;
+    font-size:11px;
+}
+
+.profile-socials .profile-icon {
+    width:12px;
+    height:12px;
+    color:var(--secondary);
+}
+
+.profile-panel-heading {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.profile-panel-heading > .profile-icon {
+    color:var(--secondary);
+    width:21px;
+    height:21px;
+}
+
+.profile-panel-heading h3, .hobbies-heading {
+    margin:0;
+    font:700 17px/1.4 var(--font-body);
+    color:var(--text);
+}
+
+.focus-modules {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:9px;
+    margin:0;
+    padding:0;
+    list-style:none;
+}
+
+.focus-module {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0;
+    min-height:71px;
+    padding:13px 10px;
+    border:1px solid var(--border-soft);
+    border-radius:7px;
+    background:var(--bg-soft);
+}
+
+.focus-module > .profile-icon {
+    width:21px;
+    height:21px;
+    color:var(--brand);
+}
+
+.focus-module > span {
+    min-width:0;
+    font:600 12px/1.5 var(--font-body);
+    overflow-wrap:anywhere;
+}
+
+.focus-gameplay {
+    grid-column:1/-1;
+    min-height:83px;
+    padding:16px;
+    border-color:var(--border);
+    background:linear-gradient(110deg,var(--secondary-soft),transparent 85%),var(--bg-soft);
+}
+
+.focus-gameplay > .profile-icon {
+    width:34px;
+    height:34px;
+    margin-right:3px;
+}
+
+.focus-gameplay strong {
+    display:block;
+    color:var(--brand);
+    font:800 16px/1.4 var(--font-body);
+}
+
+.focus-gameplay p {
+    margin:5px 0 0;
+    font-size:12px;
+    color:var(--text-dim);
+}
+
+.technology-panel {
+    margin-top:18px;
+}
+
+.technology-panel .profile-panel-heading {
+    margin-bottom:6px;
+}
+
+.stack-modules {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:0 24px;
+    margin:0;
+    padding:0;
+    list-style:none;
+}
+
+.stack-module {
+    display:grid;
+    grid-template-columns:32px minmax(0,1fr);
+    gap:12px;
+    align-items:center;
+    min-width:0;
+    padding:18px 0;
+    border-bottom:1px solid var(--border-soft);
+}
+
+.stack-module:nth-last-child(-n+3) {
+    border-bottom:0;
+    padding-bottom:2px;
+}
+
+.stack-module > .profile-icon {
+    color:var(--secondary);
+}
+
+.stack-module h4 {
+    margin:0 0 6px;
+    color:var(--text-dim);
+    font:500 12px/1.4 var(--font-body);
+}
+
+.stack-module p {
+    margin:0;
+    color:var(--text);
+    font:500 13px/1.65 var(--font-code);
+    overflow-wrap:anywhere;
+}
+
+.hobbies-heading {
+    margin-bottom:17px;
+}
+
+.hobby-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px;
+    margin:0 0 20px;
+    padding:0;
+    list-style:none;
+}
+
+.hobby-card {
+    position:relative;
+    overflow:hidden;
+    min-width:0;
+    padding:22px;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    background:var(--card);
+}
+
+.hobby-card::after {
+    content:'';
+    position:absolute;
+    top:0;
+    right:0;
+    width:48px;
+    height:48px;
+    pointer-events:none;
+    opacity:.2;
+    background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+    background-size:12px 12px;
+    mask-image:linear-gradient(225deg,#000,transparent);
+    -webkit-mask-image:linear-gradient(225deg,#000,transparent);
+}
+
+.hobby-icon {
+    display:grid;
+    place-items:center;
+    width:42px;
+    height:42px;
+    margin-bottom:16px;
+    border-radius:10px;
+    background:var(--secondary-soft);
+    color:var(--brand);
+}
+
+.hobby-card h4 {
+    margin:0 0 8px;
+    font:700 16px/1.4 var(--font-body);
+}
+
+.hobby-card p {
+    margin:0;
+    font:14px/1.75 var(--font-body);
+    color:var(--text-dim);
+}
+
+.background-lower {
+    display:grid;
+    grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);
+    gap:18px;
+    align-items:stretch;
+}
+
+.work-list {
+    display:grid;
+    gap:0;
+    margin:0;
+    padding:0;
+    list-style:none;
+}
+
+.work-list li {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:14px 0;
+    border-bottom:1px solid var(--border-soft);
+    font-size:14px;
+    color:var(--text-dim);
+}
+
+.work-list li:last-child {
+    border-bottom:0;
+    padding-bottom:0;
+}
+
+.work-list .profile-icon {
+    width:21px;
+    height:21px;
+    color:var(--brand);
+}
+
+.reading-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px 22px;
+    margin:0;
+    padding:0;
+    list-style:none;
+}
+
+.reading-grid li {
+    display:flex;
+    gap:11px;
+    min-width:0;
+    padding:3px 0 3px 13px;
+    border-left:2px solid var(--secondary);
+}
+
+.reading-grid .profile-icon {
+    width:17px;
+    height:17px;
+    color:var(--secondary);
+    margin-top:2px;
+}
+
+.reading-title {
+    display:block;
+    font:600 13px/1.55 var(--font-body);
+    color:var(--text);
+}
+
+.reading-author {
+    display:block;
+    margin-top:6px;
+    font:12px/1.5 var(--font-body);
+    color:var(--text-dim);
+}
+
+@media (max-width:1000px) {
+    .profile-layout {
+        grid-template-columns:1fr;
+    }
+    .profile-panel p {
+        max-width:850px;
+    }
+    .profile-socials {
+        margin-top:0;
+    }
+    .focus-module {
+        min-height:62px;
+    }
+    .background-lower {
+        grid-template-columns:1fr;
+    }
+}
+
+@media (max-width:700px) {
+    .focus-modules {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .stack-modules {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:0 18px;
+    }
+    .stack-module:nth-last-child(-n+3) {
+        border-bottom:1px solid var(--border-soft);
+        padding-bottom:18px;
+    }
+    .stack-module:nth-last-child(-n+2) {
+        border-bottom:0;
+        padding-bottom:2px;
+    }
+    .hobby-grid {
+        grid-template-columns:1fr;
+        gap:12px;
+    }
+    .hobby-card {
+        display:grid;
+        grid-template-columns:42px minmax(0,1fr);
+        column-gap:15px;
+        padding:18px;
+    }
+    .hobby-icon {
+        grid-row:1/3;
+        margin:0;
+    }
+    .hobby-card h4 {
+        margin-bottom:5px;
+    }
+}
+
+@media (max-width:480px) {
+    .profile-panel, .interest-panel, .technology-panel, .work-panel, .reading-panel {
+        padding:18px;
+    }
+    .focus-module {
+        gap:8px;
+        padding:11px 8px;
+    }
+    .focus-module:not(.focus-gameplay) {
+        flex-direction:column;
+        align-items:flex-start;
+    }
+    .focus-module > span {
+        font-size:11px;
+    }
+    .focus-gameplay {
+        padding:14px;
+    }
+    .stack-modules, .reading-grid {
+        grid-template-columns:1fr;
+    }
+    .stack-module:nth-last-child(-n+2) {
+        border-bottom:1px solid var(--border-soft);
+        padding-bottom:18px;
+    }
+    .stack-module:last-child {
+        border-bottom:0;
+        padding-bottom:2px;
+    }
+    .profile-panel p {
+        font-size:14px;
+    }
+}
