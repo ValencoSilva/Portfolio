@@ -52,6 +52,8 @@ Then visit `http://localhost:8000`.
 | `assets/js/theme-init.js` | Apply stored appearance before the first paint |
 | `assets/js/gameplay-lab.js` | Movement physics model, live rules and hero controls |
 | `assets/js/games.js` | Snake, Pong and Dodge with scoped input and pause controls |
+| `assets/js/arcade.js` | Accessible game tabs and selection events |
+| `assets/css/arcade.css` | Responsive console and ranking layout |
 | `assets/projects/` | Project screenshots |
 | `assets/ValencoGuelereESilvaResume.pdf` | Downloadable resume |
 
@@ -78,7 +80,11 @@ visible keyboard focus, explicit form labels and keyboard-accessible language
 buttons are included.
 
 Games receive keyboard input only while their canvas has focus. Start focuses
-the chosen game. Escape, moving focus away, leaving the viewport or hiding the
+the chosen game. The arcade uses one console with three keyboard-accessible
+tabs (Left/Right, Home and End); selecting a tab pauses the previous game and
+shows its ranking. The score form expands after a completed round. Canvas
+colors follow the light/dark theme. Without JavaScript, all game panels remain
+visible. Escape, moving focus away, leaving the viewport or hiding the
 tab pauses it. Pointer coordinates account for the displayed canvas size. The
 decorative background respects reduced-motion preferences.
 

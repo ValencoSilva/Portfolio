@@ -1,0 +1,432 @@
+/* A single cabinet and live score board, using the existing theme palette. */
+.arcade-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1.65fr) minmax(300px,.85fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+.arcade-console {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.arcade-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 17px 22px;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.arcade-topbar > span {
+    color: var(--secondary);
+    font: 11px/1.5 var(--font-code);
+}
+
+.arcade-topbar > span::before {
+    content: '>';
+    margin-right: 9px;
+    color: var(--brand);
+}
+
+.arcade-topbar > .profile-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--secondary);
+}
+
+.arcade-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 12px 16px;
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.arcade-tabs[hidden] {
+    display: none;
+}
+
+.arcade-tab {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-dim);
+    font: 600 12px/1.5 var(--font-body);
+}
+
+.arcade-tab > span:first-child {
+    color: var(--text-muted);
+    font: 10px/1 var(--font-code);
+}
+
+.arcade-tab:hover {
+    background: var(--card);
+    color: var(--text);
+}
+
+.arcade-tab[aria-selected="true"] {
+    background: var(--card);
+    border-color: var(--border);
+    color: var(--brand);
+}
+
+.arcade-tab[aria-selected="true"] > span:first-child {
+    color: var(--brand);
+}
+
+.arcade-console .game-card {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+
+.arcade-console .game-card[hidden] {
+    display: none;
+}
+
+.arcade-game-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 21px 24px 19px;
+}
+
+.arcade-console .game-card h3 {
+    margin: 0 0 5px;
+    font: 800 20px/1.4 var(--font-body);
+}
+
+.arcade-game-description {
+    margin: 0;
+    color: var(--text-dim);
+    font: 12px/1.6 var(--font-body);
+}
+
+.arcade-score {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.arcade-score > span {
+    color: var(--text-muted);
+    font: 10px/1.5 var(--font-code);
+}
+
+.arcade-score > b {
+    color: var(--brand);
+    font: 500 25px/1.2 var(--font-code);
+}
+
+.arcade-playfield {
+    padding: 18px 22px;
+    background: var(--bg-soft);
+    border-block: 1px solid var(--border-soft);
+}
+
+.arcade-console .game-wrap {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    overflow: hidden;
+}
+
+.arcade-console canvas.minigame {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    background: var(--bg-soft);
+    border-radius: 6px;
+}
+
+.arcade-console .game-ui {
+    display: flex;
+    gap: 9px;
+    padding: 18px 24px 0;
+    margin: 0;
+}
+
+.arcade-console .game-ui .btn {
+    min-height: 42px;
+    padding: 10px 16px;
+}
+
+.arcade-console .game-ui .btn.primary {
+    margin-right: auto;
+}
+
+.arcade-console .game-card > p {
+    margin: 12px 24px 0;
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+.arcade-console .game-card > p.game-status {
+    margin: 12px 24px 20px;
+    min-height: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-soft);
+    font: 11px/1.6 var(--font-code);
+}
+
+.arcade-console .game-status::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    vertical-align: middle;
+}
+
+.arcade-layout .arcade-ranking {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 22px;
+    border-radius: 14px;
+    align-self: start;
+}
+
+.arcade-layout .arcade-ranking[hidden] {
+    display: none;
+}
+
+.arcade-ranking .service-heading {
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin: 0 0 18px;
+}
+
+.arcade-ranking .service-heading h3 {
+    margin: 0;
+    font: 700 17px/1.4 var(--font-body);
+}
+
+.arcade-ranking .service-heading > .profile-icon {
+    width: 22px;
+    height: 22px;
+    color: var(--secondary);
+}
+
+.arcade-ranking .ranking-game {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 16px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+#rankGameName {
+    font: 600 12px/1.5 var(--font-code);
+    color: var(--brand);
+}
+
+.arcade-ranking #rankRefresh {
+    min-height: 34px;
+    padding: 6px 9px;
+    font-size: 10px;
+}
+
+.arcade-ranking .ranking-empty {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+    padding: 35px 12px;
+    min-height: 190px;
+}
+
+.arcade-ranking .ranking-empty[hidden], .arcade-ranking .ranking-table[hidden] {
+    display: none;
+}
+
+.ranking-empty > .profile-icon {
+    width: 43px;
+    height: 43px;
+    stroke-width: 1.15;
+    color: var(--secondary);
+}
+
+.ranking-empty .service-status {
+    margin: 0;
+    max-width: 225px;
+    min-height: 0;
+    color: var(--text-dim);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.arcade-ranking .ranking-table {
+    flex: 1;
+}
+
+.arcade-ranking .ranking-table th,.arcade-ranking .ranking-table td {
+    padding: 12px 5px;
+    font-size: 11px;
+}
+
+.arcade-ranking .ranking-table td:first-child {
+    width: 24px;
+}
+
+.arcade-submit {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-soft);
+}
+
+.arcade-submit > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    list-style: none;
+    cursor: pointer;
+    font: 600 12px/1.6 var(--font-body);
+}
+
+.arcade-submit > summary::-webkit-details-marker {
+    display: none;
+}
+
+.arcade-submit > summary::after {
+    content: '+';
+    color: var(--brand);
+    font: 20px/1 var(--font-code);
+}
+
+.arcade-submit[open] > summary::after {
+    content: '−';
+}
+
+.arcade-ranking #rankForm {
+    padding: 17px 0 0;
+    margin: 0;
+    border: 0;
+}
+
+.arcade-ranking #rankResultStatus {
+    margin: 0 0 14px;
+    font-size: 12px;
+}
+
+.arcade-ranking #rankNickname {
+    min-height: 42px;
+    font-size: 13px;
+}
+
+.arcade-ranking #rankSave {
+    width: 100%;
+}
+
+.arcade-ranking .rank-privacy {
+    font-size: 11px;
+    margin: 10px 0 15px;
+}
+
+.arcade-ranking .service-explainer {
+    margin: 17px 0 0;
+    font-size: 11px;
+}
+
+@media(max-width:1000px) {
+    .arcade-layout {
+        grid-template-columns: minmax(0,1fr) 300px;
+        gap: 16px;
+    }
+    .arcade-game-heading {
+        padding: 18px;
+    }
+    .arcade-playfield {
+        padding: 16px;
+    }
+    .arcade-console .game-ui {
+        padding: 16px 18px 0;
+    }
+    .arcade-console .game-ui .btn {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+}
+
+@media(max-width:800px) {
+    .arcade-layout {
+        grid-template-columns: 1fr;
+    }
+    .arcade-ranking .ranking-empty {
+        min-height: 145px;
+        padding: 25px;
+    }
+}
+
+@media(max-width:480px) {
+    .arcade-topbar {
+        padding: 14px 16px;
+    }
+    .arcade-tabs {
+        padding: 9px;
+        gap: 4px;
+    }
+    .arcade-tab {
+        padding: 9px 6px;
+        gap: 6px;
+        font-size: 11px;
+    }
+    .arcade-tab > span:first-child {
+        display: none;
+    }
+    .arcade-console .game-card h3 {
+        font-size: 17px;
+    }
+    .arcade-score > b {
+        font-size: 22px;
+    }
+    .arcade-playfield {
+        padding: 10px;
+    }
+    .arcade-console .game-ui {
+        gap: 6px;
+        padding: 15px 14px 0;
+    }
+    .arcade-console .game-ui .btn {
+        padding: 9px 10px;
+        font-size: 10px;
+    }
+    .arcade-console .game-card > p {
+        margin-inline: 16px;
+    }
+    .arcade-console .game-card > p.game-status {
+        margin-inline: 16px;
+    }
+}

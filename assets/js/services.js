@@ -84,8 +84,15 @@
         return String(score);
     }
     function renderRanking() {
+        const gameName=document.getElementById('rankGameName');
+        if(gameName)gameName.textContent=selector.selectedOptions[0].textContent;
+        const empty=document.getElementById('rankEmpty'), table=document.getElementById('rankTable');
+        if(empty)empty.hidden=entries.length>0;
+        if(table)table.hidden=entries.length===0;
         listStatus.textContent=listKey ? text(listKey) : '';
         const current=completed.get(selector.value);
+        const submission=document.getElementById('rankSubmission');
+        if(submission && current && !current.saved)submission.open=true;
         resultStatus.textContent=text(resultKey || (!status.database?'rank_offline':current&&!current.saved?'rank_ready':'rank_wait'), {score:current?scoreLabel(selector.value,current.score):''});
         save.disabled=!status.database || !current || current.saved || saving;
         rows.replaceChildren(...entries.map((entry,index)=>{
@@ -135,6 +142,13 @@
         saving=false;renderRanking();
     });
     selector.addEventListener('change',()=>{resultKey=null;loadRanking();});
+    document.addEventListener('portfolio:arcadeselect',event=>{
+        if(selector.value===event.detail.game)return;
+        selector.value=event.detail.game;resultKey=null;
+        const submission=document.getElementById('rankSubmission');
+        if(submission)submission.open=false;
+        loadRanking();
+    });
     document.getElementById('rankRefresh').addEventListener('click',loadRanking);
     document.addEventListener('portfolio:languagechange',()=>{renderSearch();renderRanking();});
     ranking.hidden=false;loadRanking();

@@ -211,6 +211,20 @@ test('record events belong to completed rounds and pause/resume does not start d
     assert.equal(h.emitted.filter(e => e.type === 'portfolio:gameend').length, 1);
 });
 
+test('changing arcade tabs pauses the old game and preserves its round for resume', () => {
+    const h = gamesHarness();
+    h.element('dgStart').fire('click'); h.advance(400);
+    const time = h.element('dgTime').textContent;
+    h.documentListeners.get('portfolio:arcadeselect')({ detail: { game: 'pong' } });
+    assert.equal(h.element('dgStatus').dataset.i18n, 'game_paused');
+    assert.equal(h.frames.size, 0);
+    h.advance(2000);
+    assert.equal(h.element('dgTime').textContent, time);
+    h.element('dgStart').fire('click'); h.advance(200);
+    assert.ok(parseFloat(h.element('dgTime').textContent) > parseFloat(time));
+    assert.equal(h.emitted.filter(event => event.type === 'portfolio:gamestart').length, 1);
+});
+
 test('Pong has a first-to-five finish for submitting a complete match', () => {
     const h = gamesHarness(); h.element('pgStart').fire('click'); h.advance(180000);
     const result = h.emitted.find(e => e.type === 'portfolio:gameend');

@@ -12,7 +12,20 @@
     function createSurface(canvas, width, height) {
         const context = canvas.getContext('2d');
         if (!context) return null;
+        const colors = {};
+        function updateColors() {
+            const style = typeof getComputedStyle === 'function' ? getComputedStyle(document.documentElement) : null;
+            const token = (name, fallback) => style?.getPropertyValue(name).trim() || fallback;
+            Object.assign(colors, {
+                background: token('--bg-soft', '#141c2b'), grid: token('--border-soft', '#29374c'),
+                player: token('--brand', '#87e5bd'), secondary: token('--secondary', '#bfa8f5'),
+                ball: token('--text', '#f1f4f8'),
+                food: document.documentElement.dataset?.theme === 'light' ? '#996000' : '#f3ce76',
+            });
+        }
+        updateColors();
         function resize() {
+            updateColors();
             const ratio = clamp(window.devicePixelRatio || 1, 1, 2);
             canvas.width = Math.round(width * ratio);
             canvas.height = Math.round(height * ratio);
@@ -20,8 +33,12 @@
         }
         resize();
         return {
-            canvas, context, width, height, resize,
-            clear() { context.fillStyle = '#07100b'; context.fillRect(0, 0, width, height); },
+            canvas, context, width, height, resize, colors,
+            clear() {
+                context.fillStyle = colors.background; context.fillRect(0, 0, width, height);
+                context.fillStyle = colors.grid;
+                for(let y=10;y<height;y+=20)for(let x=10;x<width;x+=20)context.fillRect(x,y,1,1);
+            },
             point(event) {
                 const rect = canvas.getBoundingClientRect();
                 return {
@@ -164,6 +181,7 @@
         });
         canvas.addEventListener('pointercancel', () => { pointerStart = null; });
         window.addEventListener('resize', () => { surface.resize(); render(); }, { passive: true });
+        document.addEventListener('portfolio:themechange', () => { surface.resize(); render(); });
 
         const controller = { canvas, pause };
         controllers.push(controller);
@@ -225,8 +243,8 @@
             },
             draw() {
                 surface.clear();
-                if (food) { ctx.fillStyle = '#facc15'; ctx.fillRect(food.x * cell, food.y * cell, cell, cell); }
-                ctx.fillStyle = '#47d97d';
+                if (food) { ctx.fillStyle = surface.colors.food; ctx.fillRect(food.x * cell + 3, food.y * cell + 3, cell - 6, cell - 6); }
+                ctx.fillStyle = surface.colors.player;
                 snake.forEach(part => ctx.fillRect(part.x * cell + 1, part.y * cell + 1, cell - 2, cell - 2));
             },
             key(key, pressed) { if (pressed && directions[key]) turn(...directions[key]); },
@@ -293,11 +311,11 @@
                 if (aiScore >= 5) return 'game_over';
             },
             draw() {
-                surface.clear(); ctx.fillStyle = '#183024';
+                surface.clear(); ctx.fillStyle = surface.colors.grid;
                 for (let y = 10; y < height; y += 20) ctx.fillRect(width / 2 - 1, y, 2, 10);
-                ctx.fillStyle = '#47d97d'; ctx.fillRect(player.x, player.y, player.width, player.height);
-                ctx.fillStyle = '#9ee6b8'; ctx.fillRect(ai.x, ai.y, ai.width, ai.height);
-                ctx.fillStyle = '#edf5ef'; ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = surface.colors.player; ctx.fillRect(player.x, player.y, player.width, player.height);
+                ctx.fillStyle = surface.colors.secondary; ctx.fillRect(ai.x, ai.y, ai.width, ai.height);
+                ctx.fillStyle = surface.colors.ball; ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2); ctx.fill();
             },
             key(key, pressed) { if (pressed) keys.add(key); else keys.delete(key); },
             pointer(point) { player.y = clamp(point.y - player.height / 2, 0, height - player.height); },
@@ -341,8 +359,8 @@
             },
             draw() {
                 surface.clear();
-                ctx.fillStyle = '#47d97d'; ctx.beginPath(); ctx.arc(player.x, player.y, player.radius, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = '#d7a95b'; enemies.forEach(enemy => ctx.fillRect(enemy.x, enemy.y, 10, 10));
+                ctx.fillStyle = surface.colors.player; ctx.beginPath(); ctx.arc(player.x, player.y, player.radius, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = surface.colors.secondary; enemies.forEach(enemy => ctx.fillRect(enemy.x, enemy.y, 10, 10));
             },
             key(key, pressed) { if (pressed) keys.add(key); else keys.delete(key); },
             pointer(point) {
@@ -358,6 +376,12 @@
     mountGame('snake', 'sn', 400, 280, createSnake, 'snScore');
     mountGame('pong', 'pg', 420, 280, createPong, 'pgScore');
     mountGame('dodge', 'dg', 420, 280, createDodge, 'dgTime');
+
+    document.addEventListener('portfolio:arcadeselect',event => {
+        controllers.forEach(controller => {
+            if(controller.canvas.id !== event.detail.game)controller.pause();
+        });
+    });
 
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) controllers.forEach(controller => controller.pause());
