@@ -1,0 +1,20 @@
+name = "valenco-portfolio-api"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+PORTFOLIO_ORIGIN = "https://valencosilva.github.io"
+AI_DAILY_LIMIT = "200"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-records"
+database_id = "1527fec8-c256-4b73-9aef-29ec849368dd"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["0 0 * * *"]

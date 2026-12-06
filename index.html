@@ -19,12 +19,17 @@
         <link rel="stylesheet" href="assets/css/background.css">
         <link rel="stylesheet" href="assets/css/profile.css">
         <link rel="stylesheet" href="assets/css/projects.css">
+        <link rel="stylesheet" href="assets/css/services.css">
         <script src="assets/js/locales.js" defer></script>
         <script src="assets/js/app.js" defer></script>
         <script src="assets/js/projects.js" defer></script>
         <script src="assets/js/background.js" defer></script>
         <script src="assets/js/engine-scene.js" defer></script>
-        <script src="assets/js/games.js" defer></script>
+        <script src="assets/js/service-config.js" defer></script>
+<script src="assets/js/project-data.js" defer></script>
+<script src="assets/js/search-core.js" defer></script>
+<script src="assets/js/services.js" defer></script>
+<script src="assets/js/games.js" defer></script>
         <script src="assets/js/gameplay-lab.js" defer></script>
     </head>
     <body>
@@ -181,12 +186,20 @@
                         <div class="rule"></div>
                     </div>
                     <p class="section-intro muted" data-i18n="projects_intro">Selected projects in gameplay, artificial intelligence and software systems.</p>
+                    <form class="project-search service-panel" id="projectSearch" role="search" hidden>
+    <div class="service-heading"><div><h3 data-i18n="search_title" >Explore projects</h3><p data-i18n="search_help" >Describe an idea or technology to find related work.</p></div><span class="service-badge" id="searchMode">Technology search</span></div>
+    <label data-i18n="search_label" for="projectQuery">What would you like to explore?</label>
+    <div class="search-fields"><input id="projectQuery" name="query" type="search" maxlength="200" required autocomplete="off" class="input" placeholder="For example: C++ networking or game AI" data-i18n-placeholder="search_placeholder"><button type="submit" class="btn primary"><span data-i18n="search_submit" >Find projects</span></button><button type="button" id="searchClear" class="btn" hidden><span data-i18n="search_clear" >Show categories</span></button></div>
+    <div class="search-prompts"><button type="button" class="btn" data-search-prompt="search_prompt_network"><span data-i18n="search_prompt_network" >C++ and networking</span></button><button type="button" class="btn" data-search-prompt="search_prompt_gameplay"><span data-i18n="search_prompt_gameplay" >Gameplay systems</span></button><button type="button" class="btn" data-search-prompt="search_prompt_ai"><span data-i18n="search_prompt_ai" >Game AI</span></button></div>
+    <p id="searchStatus" class="service-status" role="status"></p><details class="service-explainer"><summary data-i18n="search_how">How does this search work?</summary><p data-i18n="search_how_text">AI compares the meaning of your question with the project catalogue and returns real projects. When AI is unavailable, technology search stays available.</p></details>
+</form>
                     <div class="project-collection" data-project-collection>
+                        <div class="project-search-results" id="projectSearchResults" hidden><div class="projgrid" id="projectResultGrid"></div></div>
                         <div class="project-tabs" data-project-tabs hidden aria-label="Project categories" data-i18n-aria-label="project_categories"><button class="project-tab" id="project-tab-featured" type="button" aria-controls="project-panel-featured" data-project-tab><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-gamepad"></use></svg><span data-i18n="project_tab_featured">Featured</span><span class="project-count" data-project-count aria-hidden="true">3</span></button><button class="project-tab" id="project-tab-academic" type="button" aria-controls="project-panel-academic" data-project-tab><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-code"></use></svg><span data-i18n="project_tab_academic">Academic</span><span class="project-count" data-project-count aria-hidden="true">3</span></button><button class="project-tab" id="project-tab-other" type="button" aria-controls="project-panel-other" data-project-tab><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-tools"></use></svg><span data-i18n="project_tab_other">Other projects</span><span class="project-count" data-project-count aria-hidden="true">0</span></button><button class="project-tab" id="project-tab-studies" type="button" aria-controls="project-panel-studies" data-project-tab><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-cube"></use></svg><span data-i18n="project_tab_studies">Technical studies</span><span class="project-count" data-project-count aria-hidden="true">2</span></button></div>
                         <div class="project-panel" id="project-panel-featured">
                             <div class="project-panel-heading"><h3 data-i18n="featured_title">Featured projects</h3><p data-i18n="project_featured_intro">Selected gameplay, AI and software projects.</p></div>
                             <div class="projgrid">
-                                <article class="projcard">
+                                <article class="projcard" data-project-id="maze">
                                     <div class="proj-thumb"><img src="assets/projects/Maze.png" alt="Procedural maze with a highlighted route" data-i18n-alt="alt_maze" width="828" height="360" loading="lazy" decoding="async"></div>
                                     <div class="project-card-body">
                                         <div class="project-card-meta">
@@ -201,7 +214,7 @@
                                         </div>
                                     </div>
                                 </article>
-                                <article class="projcard">
+                                <article class="projcard" data-project-id="robocode">
                                     <div class="proj-thumb"><img src="assets/projects/Robo.png" alt="Robocode battle arena" data-i18n-alt="alt_robocode" width="945" height="735" loading="lazy" decoding="async"></div>
                                     <div class="project-card-body">
                                         <div class="project-card-meta">
@@ -216,7 +229,7 @@
                                         </div>
                                     </div>
                                 </article>
-                                <article class="projcard">
+                                <article class="projcard" data-project-id="tictactoe">
                                     <div class="proj-thumb"><img src="assets/projects/TicTacToe.png" alt="3D tic-tac-toe board and power-up controls" data-i18n-alt="alt_tictactoe" width="604" height="335" loading="lazy" decoding="async"></div>
                                     <div class="project-card-body">
                                         <div class="project-card-meta">
@@ -236,7 +249,7 @@
                         <div class="project-panel" id="project-panel-academic">
                             <div class="project-panel-heading"><h3 data-i18n="college_projects_title">Academic projects</h3><p data-i18n="project_academic_intro">Projects developed during my studies.</p></div>
                             <div class="projgrid">
-                                <article class="projcard">
+                                <article class="projcard" data-project-id="falling">
                                     <div class="proj-thumb"><img src="assets/projects/Falling.png" alt="Fall’n Blocks project preview" data-i18n-alt="alt_falling" width="789" height="464" loading="lazy" decoding="async"></div>
                                     <div class="project-card-body">
                                         <div class="project-card-meta"><span class="project-tag">C++ / Vulkan</span><span class="project-number" aria-hidden="true">01</span></div>
@@ -248,7 +261,7 @@
                                         </div>
                                     </div>
                                 </article>
-                                <article class="projcard">
+                                <article class="projcard" data-project-id="chat">
                                     <div class="proj-thumb"><img src="assets/projects/Net.png" alt="Networked chat server project preview" data-i18n-alt="alt_chat" width="1373" height="507" loading="lazy" decoding="async"></div>
                                     <div class="project-card-body">
                                         <div class="project-card-meta"><span class="project-tag">C++ / Networking</span><span class="project-number" aria-hidden="true">02</span></div>
@@ -260,7 +273,7 @@
                                         </div>
                                     </div>
                                 </article>
-                                <article class="projcard">
+                                <article class="projcard" data-project-id="irminsul">
                                     <div class="proj-thumb"><img src="assets/projects/irmo.png" alt="Irminsul 3D shooter project preview" data-i18n-alt="alt_irminsul" width="820" height="484" loading="lazy" decoding="async"></div>
                                     <div class="project-card-body">
                                         <div class="project-card-meta"><span class="project-tag">C# / Unity</span><span class="project-number" aria-hidden="true">03</span></div>
@@ -284,7 +297,7 @@
                         <div class="project-panel" id="project-panel-studies">
                             <div class="project-panel-heading"><h3 data-i18n="learning_log_title">Technical studies</h3><p data-i18n="project_studies_intro">Explorations in design, rendering and programming.</p></div>
                             <div class="projgrid project-study-grid">
-                                <article class="projcard">
+                                <article class="projcard" data-project-id="hero">
                                     <div class="project-study-cover" aria-hidden="true"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-layout"></use></svg><span>UI / UX</span></div>
                                     <div class="project-card-body">
                                         <div class="project-card-meta"><span class="project-tag">Figma / UI/UX</span><span class="project-number" aria-hidden="true">01</span></div>
@@ -296,7 +309,7 @@
                                         </div>
                                     </div>
                                 </article>
-                                <article class="projcard">
+                                <article class="projcard" data-project-id="voxel">
                                     <div class="project-study-cover" aria-hidden="true"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-cube"></use></svg><span>VOXELS</span></div>
                                     <div class="project-card-body">
                                         <div class="project-card-meta"><span class="project-tag">Voxels / Rendering</span><span class="project-number" aria-hidden="true">02</span></div>
@@ -339,6 +352,13 @@
                             <p id="dgStatus" class="game-status small" role="status" data-i18n="game_ready">Ready to play.</p>
                         </div>
                     </div>
+                    <div class="service-panel arcade-ranking" id="arcadeRanking" hidden>
+    <div class="service-heading"><div><h3 data-i18n="rank_title" >Arcade records</h3><p data-i18n="rank_intro" >Finish a round, choose a nickname and save your best result.</p></div><button type="button" id="rankRefresh" class="btn"><span data-i18n="rank_refresh" >Refresh records</span></button></div>
+    <details class="service-explainer"><summary data-i18n="rank_how">How are records stored?</summary><p data-i18n="rank_how_text">Completed rounds are sent to an API, validated and stored in a SQL database. Only the best result per game and nickname is kept. This is a casual ranking.</p></details><div class="ranking-layout">
+        <div><div class="rank-filter"><label data-i18n="rank_game" for="rankGame">Game</label><select id="rankGame" class="input"><option value="snake" data-i18n="game_snake">Snake</option><option value="pong" data-i18n="game_pong">Pong (vs AI)</option><option value="dodge" data-i18n="game_dodge">Dodge</option></select></div><p id="rankListStatus" class="service-status" role="status"></p><div class="ranking-table"><table><caption class="sr-only" data-i18n="rank_title">Arcade records</caption><thead><tr><th scope="col">#<span class="sr-only" data-i18n="rank_position">Position</span></th><th scope="col" data-i18n="rank_name">Nickname</th><th scope="col" data-i18n="rank_score">Result</th><th scope="col" data-i18n="rank_date">Date</th></tr></thead><tbody id="rankRows"></tbody></table></div></div>
+        <form id="rankForm"><p id="rankResultStatus" class="service-status" role="status"></p><label data-i18n="rank_name" for="rankNickname">Nickname</label><input id="rankNickname" name="nickname" class="input" type="text" required minlength="2" maxlength="20" autocomplete="off" placeholder="Your arcade nickname" data-i18n-placeholder="rank_name_placeholder"><p data-i18n="rank_public" class="rank-privacy">Your nickname and best result will be public in the casual ranking.</p><button type="submit" id="rankSave" class="btn primary" disabled><span data-i18n="rank_save" >Save result</span></button></form>
+    </div>
+</div>
                 </div>
             </section>
             <section id="experience" aria-labelledby="experienceTitle">

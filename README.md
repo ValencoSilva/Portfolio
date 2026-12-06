@@ -1,9 +1,23 @@
 # Valenco Silva — Portfolio
 
-Static portfolio in English, Portuguese and Spanish, built with HTML, CSS and
-JavaScript. No package installation or build step is required.
+Portfolio in English, Portuguese and Spanish, built with HTML, CSS and JavaScript.
+The static site works directly in a browser. Semantic AI search and shared arcade
+records run through the included Node.js service with a persistent SQLite database.
 
 ## Preview
+
+For the complete experience, install Node.js 24 or later, then run in this folder:
+
+```sh
+npm ci
+npm start
+```
+
+Visit `http://localhost:8787`. The first launch downloads the multilingual search
+model. It runs on the server without a paid API key. See `server/README.md` for
+hosting, data storage, model caching and the limits of the casual leaderboard.
+
+For the static experience (technology search and games, without online records):
 
 Open `index.html` directly in a browser, or serve this directory with any static
 HTTP server. For example, with Python installed:
@@ -23,6 +37,12 @@ Then visit `http://localhost:8000`.
 | `assets/css/gameplay-lab.css` | Compact notebook layout with simultaneous scene and live code |
 | `assets/css/projects.css` | Project cards, category tabs and motion preferences |
 | `assets/js/projects.js` | Accessible category switching with keyboard navigation |
+| `assets/css/services.css` | Search and arcade records, both themes and responsive layout |
+| `assets/js/services.js` | Search, service availability and score submission interface |
+| `assets/js/project-data.js` | Multilingual project catalogue for search and indexing |
+| `assets/js/search-core.js` | Technology-based fallback, explicitly separate from AI search |
+| `assets/js/service-config.js` | Optional hosted API address; same origin by default |
+| `server/index.js` | Local semantic model, SQLite persistence and HTTP API |
 | `assets/css/profile.css` | Profile, technology modules, interests and shared SVG icons |
 | `assets/css/background.css` | Decorative scene layer and background controls |
 | `assets/js/locales.js` | All UI copy in English, Portuguese and Spanish |
@@ -77,7 +97,7 @@ from the footer and automatically respects reduced-motion preferences.
 With Node.js installed, run the built-in test runner:
 
 ```sh
-node --test tests/*.test.cjs
+npm test
 ```
 
 The tests cover translation coverage, links and accessibility references, game
@@ -89,8 +109,10 @@ They do not submit the contact form or replace visual browser checks.
 The contact form retains the existing Formspree endpoint. Deliveries require
 that endpoint to remain active. The resume uses a direct local PDF link.
 
-Publish the entire directory, including `assets/`, to a static host. No
-framework, bundler or server-side application is required.
+Publish `index.html` and `assets/` to a static host for the basic site. To make
+semantic AI search and shared records available publicly, host the Node.js
+service on a server with HTTPS and persistent storage. GitHub Pages alone does
+not execute this service. Publishing or account creation is a separate step.
 
 ## Adding other projects
 
@@ -110,3 +132,12 @@ uses a capped pixel density, and stops its animation loop while paused, hidden
 or under reduced-motion preferences. Fine pointers add a small depth offset;
 touch input remains available to the page. Narrow screens show fewer objects.
 Existing background pause preferences remain saved across visits.
+
+## Free public hosting
+
+The `cloudflare/` directory includes a Workers AI + D1 deployment that keeps
+the frontend on GitHub Pages. It is designed for the Workers Free plan with
+daily limits, semantic query caching and an honest technology-search fallback.
+See `cloudflare/README.md` for account setup, migrations and connecting the
+public API address. No paid plan is required or activated by these files.
+Publishing still requires a Cloudflare account and explicit account access.

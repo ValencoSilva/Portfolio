@@ -1,0 +1,16 @@
+{
+  "name": "portfolio-free-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "login": "wrangler login",
+    "database:create": "wrangler d1 create portfolio-records",
+    "database:migrate": "wrangler d1 migrations apply portfolio-records --remote",
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run --outdir build"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}

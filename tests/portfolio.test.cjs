@@ -52,6 +52,7 @@ function gamesHarness() {
     const frames = new Map();
     const documentListeners = new Map();
     const windowListeners = new Map();
+    const emitted = [];
     let frameId = 0;
     let now = 0;
     let focused = null;
@@ -91,6 +92,7 @@ function gamesHarness() {
         return value;
     }
     const document = {
+        dispatchEvent(event) { emitted.push(event); },
         hidden: false, documentElement: { lang: 'en' }, getElementById: element,
         addEventListener(type, callback) { documentListeners.set(type, callback); },
     };
@@ -101,6 +103,7 @@ function gamesHarness() {
     const deterministicMath = Object.create(Math);
     deterministicMath.random = () => .5;
     vm.runInNewContext(script('games.js'), {
+        CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } },
         document, window, Math: deterministicMath,
         requestAnimationFrame(callback) { frames.set(++frameId, callback); return frameId; },
         cancelAnimationFrame(id) { frames.delete(id); },
@@ -114,7 +117,7 @@ function gamesHarness() {
             callbacks.forEach(callback => callback(now));
         }
     }
-    return { element, document, documentListeners, windowListeners, frames, advance, get focused() { return focused; } };
+    return { element, document, documentListeners, windowListeners, frames, advance, emitted, get focused() { return focused; } };
 }
 
 test('only the selected game runs, and reset cancels its animation', () => {
@@ -188,4 +191,33 @@ test('Pong simulation is consistent across 30Hz and 120Hz render rates', () => {
     const fast = simulate(120);
     assert.ok(Math.abs(slow[0] - fast[0]) < .01, `${slow[0]} vs ${fast[0]}`);
     assert.ok(Math.abs(slow[1] - fast[1]) < .01, `${slow[1]} vs ${fast[1]}`);
+});
+
+test('record events belong to completed rounds and pause/resume does not start duplicate runs', () => {
+    const h = gamesHarness();
+    h.element('snStart').fire('click');
+    h.advance(150);
+    h.element('snPause').fire('click');
+    h.element('snStart').fire('click');
+    assert.equal(h.emitted.filter(e => e.type === 'portfolio:gamestart').length, 1);
+    assert.equal(h.emitted.filter(e => e.type === 'portfolio:gameend').length, 0);
+    h.advance(3000);
+    const ended = h.emitted.filter(e => e.type === 'portfolio:gameend');
+    assert.equal(ended.length, 1);
+    assert.equal(ended[0].detail.game, 'snake');
+    assert.equal(ended[0].detail.runId, h.emitted[0].detail.runId);
+    assert.equal(ended[0].detail.score, Number(h.element('snScore').textContent));
+    h.advance(3000);
+    assert.equal(h.emitted.filter(e => e.type === 'portfolio:gameend').length, 1);
+});
+
+test('Pong has a first-to-five finish for submitting a complete match', () => {
+    const h = gamesHarness(); h.element('pgStart').fire('click'); h.advance(180000);
+    const result = h.emitted.find(e => e.type === 'portfolio:gameend');
+    assert.ok(result, 'match must finish');
+    assert.equal(result.detail.game, 'pong');
+    const [player, ai] = h.element('pgScore').textContent.split('–').map(Number);
+    assert.equal(Math.max(player, ai), 5);
+    assert.equal(result.detail.score, player * 100 + 5 - ai);
+    assert.equal(h.frames.size, 0);
 });

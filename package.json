@@ -1,0 +1,17 @@
+{
+  "name": "valenco-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test tests/*.test.cjs tests/*.test.mjs",
+    "cloud:check": "npm --prefix cloudflare run check",
+    "cloud:deploy": "npm --prefix cloudflare run deploy"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "3.8.1"
+  }
+}

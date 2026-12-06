@@ -50,6 +50,11 @@
         let previousTime = null;
         let accumulator = 0;
         let pointerStart = null;
+        let runId = null;
+
+        function notify(type, detail) {
+            if (typeof CustomEvent === 'function') document.dispatchEvent(new CustomEvent(type, { detail }));
+        }
 
         function setStatus(key) {
             status.dataset.i18n = key;
@@ -83,6 +88,7 @@
         function reset() {
             stop();
             finished = false;
+            runId = null;
             model.reset();
             setStatus('game_ready');
             render();
@@ -100,6 +106,7 @@
                     stop();
                     finished = true;
                     setStatus(result);
+                    notify('portfolio:gameend', { game: id, runId, score: model.result() });
                 }
             }
             render();
@@ -110,6 +117,10 @@
             if (running) return;
             controllers.forEach(controller => controller.pause());
             if (finished) reset();
+            if (!runId) {
+                runId = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
+                notify('portfolio:gamestart', { game: id, runId });
+            }
             running = true;
             previousTime = null;
             accumulator = 0;
@@ -225,6 +236,7 @@
                 else turn(0, Math.sign(dy));
             },
             stat: () => String(score),
+            result: () => score,
         };
     }
 
@@ -277,6 +289,8 @@
                 }
                 if (ball.x < -ball.radius) { aiScore++; resetBall(1); }
                 if (ball.x > width + ball.radius) { playerScore++; resetBall(-1); }
+                if (playerScore >= 5) return 'game_won';
+                if (aiScore >= 5) return 'game_over';
             },
             draw() {
                 surface.clear(); ctx.fillStyle = '#183024';
@@ -289,6 +303,7 @@
             pointer(point) { player.y = clamp(point.y - player.height / 2, 0, height - player.height); },
             release: () => keys.clear(),
             stat: () => `${playerScore}–${aiScore}`,
+            result: () => playerScore * 100 + (5 - aiScore),
         };
     }
 
@@ -336,6 +351,7 @@
             },
             release: () => keys.clear(),
             stat: () => `${elapsed.toFixed(1)}s`,
+            result: () => Number(elapsed.toFixed(1)),
         };
     }
 
