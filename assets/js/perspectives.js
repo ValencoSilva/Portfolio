@@ -45,6 +45,8 @@
     }
     buttons.forEach(button => button.addEventListener('click', () => {
         select(button.dataset.perspective);
+        document.getElementById('heroTitle').focus({ preventScroll: true });
+        document.getElementById('home').scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
     }));
 
     // Standard: compose actual array operations, in the order shown by the code.
@@ -119,6 +121,7 @@
         renderRequestStatus();
         if (status.textContent) status.textContent = text('mode_changed', { mode: text(`mode_${mode}`) });
     });
+    buttons.forEach(button => { button.disabled = false; button.hidden = false; });
     selector.hidden = false;
     renderPipeline(); renderRequestStatus();
     select(mode, false);

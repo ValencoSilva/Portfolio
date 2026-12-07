@@ -100,8 +100,11 @@ from the footer and automatically respects reduced-motion preferences.
 
 ## Visual perspectives
 
-The hero contains six selector buttons, without decorative captions. About
-retains its original static interest list. A first visit starts in Standard;
+The About interest cards select Game dev, AI, Backend, UI/UX and Developer
+tools. A compact Standard control in the same panel restores the default.
+Software development and Web & games keep their descriptive text. Selection
+focuses the hero heading and scrolls to its interactive lab; reduced motion
+uses an immediate scroll. The hero has no separate selector bar. A first visit starts in Standard;
 the chosen perspective is saved locally. Language and light/dark are independent.
 
 Visual worlds: pixel typography and neon edges for Game dev, a green terminal
