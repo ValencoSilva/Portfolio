@@ -1454,3 +1454,8 @@
         display:block;
     }
 }
+
+/* All interest cards now select a perspective. */
+.interest-panel .focus-modules {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+}

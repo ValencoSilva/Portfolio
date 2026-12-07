@@ -211,7 +211,7 @@ test('record events belong to completed rounds and pause/resume does not start d
     assert.equal(h.emitted.filter(e => e.type === 'portfolio:gameend').length, 1);
 });
 
-test('changing arcade tabs pauses the old game and preserves its round for resume', () => {
+test('choosing another game leaderboard pauses the old game and preserves its round', () => {
     const h = gamesHarness();
     h.element('dgStart').fire('click'); h.advance(400);
     const time = h.element('dgTime').textContent;

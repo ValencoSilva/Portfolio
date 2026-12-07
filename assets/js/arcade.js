@@ -1,47 +1,53 @@
-/* One playable cabinet, with the matching records alongside it. */
+/* Three visible games; shared records live in an optional native modal. */
 (() => {
     'use strict';
     const arcade = document.querySelector('[data-arcade]');
-    if (!arcade) return;
-    const navigation = arcade.querySelector('[data-arcade-tabs]');
-    if (!navigation) return;
-    const tabs = [...navigation.querySelectorAll('[data-arcade-game]')];
-    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-    if (!tabs.length || panels.some(panel => !panel)) return;
-    function select(index, focus = false, notify = true) {
-        tabs.forEach((tab, position) => {
-            const active = position === index;
-            tab.setAttribute('aria-selected', String(active));
-            tab.tabIndex = active ? 0 : -1;
-            panels[position].hidden = !active;
-        });
-        if (focus) tabs[index].focus();
-        if (notify) document.dispatchEvent(new CustomEvent('portfolio:arcadeselect', { detail: { game: tabs[index].dataset.arcadeGame } }));
+    const dialog = document.getElementById('arcadeRecordsDialog');
+    if (!arcade || !dialog || typeof dialog.showModal !== 'function') return;
+    const triggers = [...document.querySelectorAll('[data-records-open]')];
+    const selector = document.getElementById('rankGame');
+    const games = ['snake', 'pong', 'dodge'];
+    const text = key => (window.PortfolioLocales[document.documentElement.lang.split('-')[0]] || window.PortfolioLocales.en)[key];
+    let opener = null, currentGame = selector.value;
+    function openRecords(game, trigger) {
+        if (!games.includes(game)) return;
+        currentGame = game; opener = trigger;
+        document.dispatchEvent(new CustomEvent('portfolio:arcadeselect', { detail: { game } }));
+        if (!dialog.open) dialog.showModal();
     }
-    navigation.setAttribute('role', 'tablist');
-    tabs.forEach((tab, index) => {
-        tab.setAttribute('role', 'tab');
-        panels[index].setAttribute('role', 'tabpanel');
-        panels[index].setAttribute('aria-labelledby', tab.id);
-        tab.addEventListener('click', () => select(index));
-        tab.addEventListener('keydown', event => {
-            let next;
-            switch (event.key) {
-                case 'ArrowRight': next = (index + 1) % tabs.length; break;
-                case 'ArrowLeft': next = (index - 1 + tabs.length) % tabs.length; break;
-                case 'Home': next = 0; break;
-                case 'End': next = tabs.length - 1; break;
-                default: return;
-            }
-            event.preventDefault();
-            select(next, true);
+    function renderTrigger(button) {
+        const game = button.dataset.recordsOpen;
+        if (!games.includes(game)) return;
+        const ready = button.dataset.recordReady === 'true';
+        const label = button.querySelector('[data-i18n]');
+        label.dataset.i18n = ready ? 'arcade_record_ready' : 'arcade_records';
+        label.textContent = text(label.dataset.i18n);
+        button.classList.toggle('has-record', ready);
+        button.setAttribute('aria-label', text('arcade_open_game_records').replace('{game}', text('game_' + game)));
+    }
+    triggers.forEach(button => {
+        button.hidden = false; renderTrigger(button);
+        button.addEventListener('click', () => openRecords(button.dataset.recordsOpen === 'current' ? currentGame : button.dataset.recordsOpen, button));
+    });
+    document.querySelector('[data-records-close]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => { if (opener?.isConnected) opener.focus({ preventScroll: true }); });
+    dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+    selector.addEventListener('change', () => { currentGame = selector.value; });
+    arcade.querySelectorAll('canvas.minigame').forEach(canvas => canvas.addEventListener('focus', () => { currentGame = canvas.id; }));
+    document.addEventListener('portfolio:gameend', event => {
+        currentGame = event.detail.game;
+        triggers.filter(button => button.dataset.recordsOpen === currentGame).forEach(button => {
+            button.dataset.recordReady = 'true'; renderTrigger(button);
         });
     });
-    document.addEventListener('portfolio:gameend', event => {
-        const index = tabs.findIndex(tab => tab.dataset.arcadeGame === event.detail.game);
-        if (index >= 0) select(index, false, false);
+    document.addEventListener('portfolio:scoresaved', event => {
+        triggers.filter(button => button.dataset.recordsOpen === event.detail.game).forEach(button => {
+            button.dataset.recordReady = 'false'; renderTrigger(button);
+        });
     });
-    arcade.classList.add('arcade-enhanced');
-    navigation.hidden = false;
-    select(0);
+    document.addEventListener('portfolio:languagechange', () => triggers.forEach(renderTrigger));
 })();

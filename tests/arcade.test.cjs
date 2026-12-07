@@ -3,58 +3,80 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const root = path.resolve(__dirname, '..');
 
 function harness() {
     let focused;
-    const events = [], listeners = new Map();
-    const panels = ['snake', 'pong', 'dodge'].map(() => ({
-        hidden: false, attributes: {},
-        setAttribute(key, value) { this.attributes[key] = value; },
-    }));
-    const tabs = ['snake', 'pong', 'dodge'].map((game, index) => ({
-        id: `arcade-tab-${game}`, dataset: { arcadeGame: game }, attributes: {}, listeners: {},
-        getAttribute() { return String(index); },
-        setAttribute(key, value) { this.attributes[key] = value; },
-        addEventListener(type, callback) { this.listeners[type] = callback; },
-        focus() { focused = index; },
-    }));
-    const navigation = { hidden: true, querySelectorAll: () => tabs, setAttribute() {} };
-    const arcade = { querySelector: () => navigation, classList: { add() {} } };
-    vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../assets/js/arcade.js'), 'utf8'), {
-        CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } },
-        document: {
-            querySelector: () => arcade, getElementById: id => panels[Number(id)],
-            dispatchEvent: event => events.push(event),
-            addEventListener: (type, callback) => listeners.set(type, callback),
-        },
+    const emitted = [], listeners = new Map();
+    const localeContext = { window: {} };
+    vm.runInNewContext(fs.readFileSync(path.join(root,'assets/js/locales.js'),'utf8'),localeContext);
+    function element(dataset = {}) {
+        const callbacks = new Map();
+        return { dataset, hidden:true, isConnected:true, attributes:{}, label:{dataset:{}},
+            classList:{toggle(){}},
+            querySelector(){return this.label;},
+            addEventListener(type,callback){callbacks.set(type,callback);},
+            fire(type,event={}){callbacks.get(type)?.(event);},
+            setAttribute(name,value){this.attributes[name]=value;},
+            focus(){focused=this;},
+        };
+    }
+    const triggers=['current','snake','pong','dodge'].map(game=>element({recordsOpen:game}));
+    const canvases=['snake','pong','dodge'].map(id=>Object.assign(element(),{id}));
+    const close=element(), selector=Object.assign(element(),{value:'snake'});
+    const dialog=Object.assign(element(),{open:false,
+        showModal(){this.open=true;close.focus();},
+        close(){this.open=false;this.fire('close');},
+        getBoundingClientRect(){return {left:100,right:500,top:100,bottom:500};},
     });
-    return { tabs, panels, navigation, events, listeners, get focused() { return focused; } };
+    const document={documentElement:{lang:'en'},
+        querySelector: selector=>selector==='[data-arcade]'?{querySelectorAll:()=>canvases}:close,
+        querySelectorAll:()=>triggers,
+        getElementById:id=>id==='arcadeRecordsDialog'?dialog:selector,
+        addEventListener:(type,callback)=>listeners.set(type,callback),
+        dispatchEvent:event=>{emitted.push(event);if(event.type==='portfolio:arcadeselect')selector.value=event.detail.game;},
+    };
+    vm.runInNewContext(fs.readFileSync(path.join(root,'assets/js/arcade.js'),'utf8'),{
+        document,window:localeContext.window,
+        CustomEvent:class {constructor(type,options){this.type=type;this.detail=options.detail;}},
+    });
+    return {triggers,canvases,dialog,selector,close,emitted,listeners,document,get focused(){return focused;}};
 }
 
-test('arcade selection exposes one game and notifies the matching ranking', () => {
-    const h = harness();
-    assert.equal(h.navigation.hidden, false);
-    assert.deepEqual(h.panels.map(panel => panel.hidden), [false, true, true]);
-    h.tabs[1].listeners.click();
-    assert.deepEqual(h.panels.map(panel => panel.hidden), [true, false, true]);
-    assert.deepEqual(h.tabs.map(tab => tab.tabIndex), [-1, 0, -1]);
-    assert.equal(h.tabs[1].attributes['aria-selected'], 'true');
-    assert.equal(h.events.at(-1).type, 'portfolio:arcadeselect');
-    assert.equal(h.events.at(-1).detail.game, 'pong');
-    assert.equal(h.panels[1].attributes['aria-labelledby'], 'arcade-tab-pong');
+test('records open for the requested game and close restores focus to the opener',()=>{
+    const h=harness();
+    assert.ok(h.triggers.every(button=>!button.hidden));
+    h.triggers[2].fire('click');
+    assert.equal(h.dialog.open,true);
+    assert.equal(h.emitted.at(-1).detail.game,'pong');
+    assert.equal(h.selector.value,'pong');
+    assert.equal(h.focused,h.close);
+    h.close.fire('click');
+    assert.equal(h.dialog.open,false);
+    assert.equal(h.focused,h.triggers[2]);
+    h.canvases[2].fire('focus');h.triggers[0].fire('click');
+    assert.equal(h.emitted.at(-1).detail.game,'dodge','the header follows the most recently focused game');
 });
 
-test('arcade keyboard wraps, retains native Tab and selects a completed game without loops', () => {
-    const h = harness();
-    let prevented = 0;
-    const press = (index, key) => h.tabs[index].listeners.keydown({ key, preventDefault() { prevented++; } });
-    press(0, 'ArrowLeft'); assert.equal(h.focused, 2);
-    press(2, 'ArrowRight'); assert.equal(h.focused, 0);
-    press(0, 'End'); assert.equal(h.focused, 2);
-    press(2, 'Home'); assert.equal(h.focused, 0);
-    press(0, 'Tab'); assert.equal(prevented, 4);
-    const before = h.events.length;
-    h.listeners.get('portfolio:gameend')({ detail: { game: 'dodge' } });
-    assert.equal(h.panels[2].hidden, false);
-    assert.equal(h.events.length, before, 'game end must not trigger recursive selection');
+test('finished rounds expose registration without automatically opening a modal',()=>{
+    const h=harness();
+    h.listeners.get('portfolio:gameend')({detail:{game:'snake'}});
+    assert.equal(h.dialog.open,false);
+    assert.equal(h.triggers[1].label.dataset.i18n,'arcade_record_ready');
+    assert.equal(h.triggers[2].label.dataset.i18n,'arcade_records');
+    h.document.documentElement.lang='pt-BR';h.listeners.get('portfolio:languagechange')();
+    assert.equal(h.triggers[1].label.textContent,'Registrar recorde');
+    assert.equal(h.triggers[1].attributes['aria-label'],'Abrir ranking de Snake');
+    h.listeners.get('portfolio:scoresaved')({detail:{game:'snake'}});
+    assert.equal(h.triggers[1].label.dataset.i18n,'arcade_records');
+});
+
+test('backdrop dismissal ignores clicks inside the dialog and restores focus',()=>{
+    const h=harness();h.triggers[1].fire('click');
+    h.dialog.fire('click',{target:h.dialog,clientX:200,clientY:200});
+    assert.equal(h.dialog.open,true);
+    h.dialog.fire('click',{target:{},clientX:0,clientY:0});
+    assert.equal(h.dialog.open,true);
+    h.dialog.fire('click',{target:h.dialog,clientX:10,clientY:200});
+    assert.equal(h.dialog.open,false);assert.equal(h.focused,h.triggers[1]);
 });

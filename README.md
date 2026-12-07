@@ -52,8 +52,8 @@ Then visit `http://localhost:8000`.
 | `assets/js/theme-init.js` | Apply stored appearance before the first paint |
 | `assets/js/gameplay-lab.js` | Movement physics model, live rules and hero controls |
 | `assets/js/games.js` | Snake, Pong and Dodge with scoped input and pause controls |
-| `assets/js/arcade.js` | Accessible game tabs and selection events |
-| `assets/css/arcade.css` | Responsive console and ranking layout |
+| `assets/js/arcade.js` | Records dialog, focus restoration and completed-round feedback |
+| `assets/css/arcade.css` | Three-game grid and records dialog |
 | `assets/projects/` | Project screenshots |
 | `assets/ValencoGuelereESilvaResume.pdf` | Downloadable resume |
 
@@ -80,12 +80,15 @@ visible keyboard focus, explicit form labels and keyboard-accessible language
 buttons are included.
 
 Games receive keyboard input only while their canvas has focus. Start focuses
-the chosen game. The arcade uses one console with three keyboard-accessible
-tabs (Left/Right, Home and End); selecting a tab pauses the previous game and
-shows its ranking. The score form expands after a completed round. Canvas
-colors follow the light/dark theme. Without JavaScript, all game panels remain
-visible. Escape, moving focus away, leaving the viewport or hiding the
-tab pauses it. Pointer coordinates account for the displayed canvas size. The
+the chosen game. Three game cards stay visible side by side on desktop and
+stack on phones. Records open in a native modal dialog from the section heading
+or a game's footer. The dialog selects the matching leaderboard, supports Escape
+and backdrop dismissal, and restores focus to its opener. Completing a round
+marks its records button as ready without opening a modal automatically.
+Canvas colors follow the light/dark theme. Without JavaScript, the game panels
+remain visible and records triggers stay hidden. Escape, moving focus away,
+leaving the viewport or hiding the tab pauses it. Pointer coordinates account
+for the displayed canvas size. The
 decorative background respects reduced-motion preferences.
 
 The hero contains a separate movement lab. Click its scene to use A/D, the arrow
@@ -102,7 +105,7 @@ from the footer and automatically respects reduced-motion preferences.
 
 The About interest cards select Game dev, AI, Backend, UI/UX and Developer
 tools. A compact Standard control in the same panel restores the default.
-Software development and Web & games keep their descriptive text. Selection
+Only the five interactive interest cards remain. Selection
 focuses the hero heading and scrolls to its interactive lab; reduced motion
 uses an immediate scroll. The hero has no separate selector bar. A first visit starts in Standard;
 the chosen perspective is saved locally. Language and light/dark are independent.

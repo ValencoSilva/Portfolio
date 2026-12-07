@@ -226,7 +226,6 @@ window.PortfolioLocales = Object.freeze({
         "search_how_text": "AI compares the meaning of your question with the project catalogue and returns real projects. When AI is unavailable, technology search stays available.",
         "rank_how": "How are records stored?",
         "rank_how_text": "Completed rounds are sent to an API, validated and stored in a SQL database. Only the best result per game and nickname is kept. This is a casual ranking.",
-        "arcade_choose": "Choose your game",
         "arcade_save": "Register my record",
         "arcade_snake_desc": "Collect food. Keep your tail out of the way.",
         "arcade_pong_desc": "You versus the AI. First to five wins.",
@@ -296,7 +295,11 @@ window.PortfolioLocales = Object.freeze({
         "ui3_visitor": "visitor",
         "ui3_radius": "Radius",
         "ui3_space": "Spacing",
-        "ui3_css": "Inspect CSS"
+        "ui3_css": "Inspect CSS",
+        "arcade_records": "Leaderboard",
+        "arcade_close_records": "Close leaderboard",
+        "arcade_open_game_records": "Open {game} leaderboard",
+        "arcade_record_ready": "Register score"
     },
     "es": {
         "about_p1": "Soy desarrollador brasileño y estudio Análisis y Desarrollo de Sistemas en la Universidad Cruzeiro do Sul. Anteriormente, estudié Game Development durante dos años en Full Sail University, en Estados Unidos.",
@@ -524,7 +527,6 @@ window.PortfolioLocales = Object.freeze({
         "search_how_text": "La IA compara el significado de tu pregunta con el catálogo y devuelve proyectos reales. Cuando la IA no está disponible, la búsqueda por tecnologías sigue disponible.",
         "rank_how": "¿Cómo se guardan los récords?",
         "rank_how_text": "Las partidas completadas se envían a una API, se validan y se guardan en una base SQL. Se conserva el mejor resultado por juego y apodo. Es un ranking casual.",
-        "arcade_choose": "Elige tu juego",
         "arcade_save": "Registrar mi récord",
         "arcade_snake_desc": "Recoge comida. Evita cruzar tu camino.",
         "arcade_pong_desc": "Tú contra la IA. Gana quien llegue a cinco.",
@@ -594,7 +596,11 @@ window.PortfolioLocales = Object.freeze({
         "ui3_visitor": "visitante",
         "ui3_radius": "Radio",
         "ui3_space": "Espacio",
-        "ui3_css": "Ver CSS"
+        "ui3_css": "Ver CSS",
+        "arcade_records": "Ranking",
+        "arcade_close_records": "Cerrar ranking",
+        "arcade_open_game_records": "Abrir ranking de {game}",
+        "arcade_record_ready": "Registrar récord"
     },
     "pt": {
         "about_p1": "Sou desenvolvedor brasileiro e curso Análise e Desenvolvimento de Sistemas na Universidade Cruzeiro do Sul. Antes, estudei Game Development por dois anos na Full Sail University, nos Estados Unidos.",
@@ -822,7 +828,6 @@ window.PortfolioLocales = Object.freeze({
         "search_how_text": "A IA compara o significado da sua pergunta com o catálogo e retorna projetos reais. Quando a IA está indisponível, a busca por tecnologias continua disponível.",
         "rank_how": "Como os recordes são salvos?",
         "rank_how_text": "Partidas concluídas são enviadas a uma API, validadas e salvas em um banco SQL. Fica apenas o melhor resultado por jogo e apelido. Este é um ranking casual.",
-        "arcade_choose": "Escolha seu jogo",
         "arcade_save": "Registrar meu recorde",
         "arcade_snake_desc": "Colete comida. Não cruze o próprio caminho.",
         "arcade_pong_desc": "Você contra a IA. Quem fizer cinco vence.",
@@ -892,6 +897,10 @@ window.PortfolioLocales = Object.freeze({
         "ui3_visitor": "visitante",
         "ui3_radius": "Raio",
         "ui3_space": "Espaço",
-        "ui3_css": "Ver CSS"
+        "ui3_css": "Ver CSS",
+        "arcade_records": "Ranking",
+        "arcade_close_records": "Fechar ranking",
+        "arcade_open_game_records": "Abrir ranking de {game}",
+        "arcade_record_ready": "Registrar recorde"
     }
 });

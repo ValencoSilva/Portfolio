@@ -84,8 +84,6 @@
         return String(score);
     }
     function renderRanking() {
-        const gameName=document.getElementById('rankGameName');
-        if(gameName)gameName.textContent=selector.selectedOptions[0].textContent;
         const empty=document.getElementById('rankEmpty'), table=document.getElementById('rankTable');
         if(empty)empty.hidden=entries.length>0;
         if(table)table.hidden=entries.length===0;
@@ -121,7 +119,7 @@
     });
     document.addEventListener('portfolio:gameend',event=>{
         const {game,runId,score}=event.detail;
-        completed.set(game,{runId,score,saved:false}); selector.value=game; resultKey=null;
+        completed.set(game,{game,runId,score,saved:false}); selector.value=game; resultKey=null;
         loadRanking();
     });
     document.getElementById('rankForm').addEventListener('submit',async event=>{
@@ -136,6 +134,7 @@
             if(!run)throw new Error('run');
             await post('scores',{token:run.token,nickname:name,score:current.score});
             current.saved=true;resultKey='rank_saved';
+            document.dispatchEvent(new CustomEvent('portfolio:scoresaved',{detail:{game:current.game}}));
             try{localStorage.setItem('arcade-nickname',name);}catch{/* Optional. */}
             await loadRanking();
         }catch{resultKey='rank_error';}

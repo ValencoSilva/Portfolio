@@ -20,9 +20,9 @@
         <link rel="stylesheet" href="assets/css/profile.css">
         <link rel="stylesheet" href="assets/css/projects.css">
         <link rel="stylesheet" href="assets/css/services.css">
-        <link rel="stylesheet" href="assets/css/arcade.css">
-        <link rel="stylesheet" href="assets/css/perspectives.css">
-        <script src="assets/js/locales.js" defer></script>
+        <link rel="stylesheet" href="assets/css/arcade.css?v=1369a9c4f7">
+        <link rel="stylesheet" href="assets/css/perspectives.css?v=d327771831">
+        <script src="assets/js/locales.js?v=b08012af43" defer></script>
         <script src="assets/js/app.js" defer></script>
         <script src="assets/js/projects.js" defer></script>
         <script src="assets/js/background.js" defer></script>
@@ -30,9 +30,9 @@
         <script src="assets/js/service-config.js" defer></script>
         <script src="assets/js/project-data.js" defer></script>
         <script src="assets/js/search-core.js" defer></script>
-        <script src="assets/js/services.js" defer></script>
+        <script src="assets/js/services.js?v=06c87727c4" defer></script>
         <script src="assets/js/games.js" defer></script>
-        <script src="assets/js/arcade.js" defer></script>
+        <script src="assets/js/arcade.js?v=055c0bc12e" defer></script>
         <script src="assets/js/gameplay-lab.js" defer></script>
         <script src="assets/js/perspective-models.js" defer></script>
         <script src="assets/js/perspectives.js" defer></script>
@@ -232,8 +232,6 @@
                             <div class="profile-panel-heading"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-code"></use></svg><h3 data-i18n="focus_title">Areas of interest</h3><button type="button" class="perspective-button interest-standard" data-perspective="standard" aria-pressed="true" disabled hidden><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-code"></use></svg><span data-i18n="mode_standard" >Standard</span></button></div>
                             <ul class="focus-modules">
                                 <li class="focus-choice focus-gameplay-slot"><button type="button" class="focus-module interest-mode focus-gameplay" data-perspective="game" aria-pressed="false" disabled> <svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-gamepad"></use></svg> <div><strong data-i18n="focus_gameplay">Gameplay programming</strong><p data-i18n="focus_gameplay_desc">Movement, rules and game states.</p></div> </button></li>
-                                <li class="focus-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-code"></use></svg><span data-i18n="focus_software">Software development</span></li>
-                                <li class="focus-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-web"></use></svg><span data-i18n="focus_webgame">Web &amp; games</span></li>
                                 <li class="focus-choice"><button type="button" class="focus-module interest-mode" data-perspective="backend" aria-pressed="false" disabled><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-server"></use></svg><span data-i18n="focus_backend">Backend</span></button></li>
                                 <li class="focus-choice"><button type="button" class="focus-module interest-mode" data-perspective="ai" aria-pressed="false" disabled><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-chip"></use></svg><span data-i18n="focus_ai">AI</span></button></li>
                                 <li class="focus-choice"><button type="button" class="focus-module interest-mode" data-perspective="tools" aria-pressed="false" disabled><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-tools"></use></svg><span data-i18n="focus_tools">Developer tools</span></button></li>
@@ -439,53 +437,54 @@
                     <div class="section-title">
                         <h2 id="minigamesTitle" class="section-h" data-i18n="minigames_title">Mini Games</h2>
                         <div class="rule"></div>
+                        <button type="button" class="btn arcade-leaderboard-trigger" data-records-open="current" aria-haspopup="dialog" aria-controls="arcadeRecordsDialog" hidden><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-trophy"></use></svg><span data-i18n="arcade_records">Leaderboard</span></button>
                     </div>
                     <p class="section-intro muted" data-i18n="minigames_intro">Small JavaScript games you can play in your browser. Choose a game and press Start; only the selected game receives keyboard input.</p>
-                    <div class="arcade-layout" data-arcade>
-                        <div class="arcade-console">
-                            <div class="arcade-topbar"><span aria-hidden="true">browser.arcade</span><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-gamepad"></use></svg></div>
-                            <div class="arcade-tabs" data-arcade-tabs hidden aria-label="Choose your game" data-i18n-aria-label="arcade_choose"><button type="button" class="arcade-tab" id="arcade-tab-snake" aria-controls="arcade-panel-snake" data-arcade-game="snake"><span aria-hidden="true">01</span><span data-i18n="game_snake">Snake</span></button><button type="button" class="arcade-tab" id="arcade-tab-pong" aria-controls="arcade-panel-pong" data-arcade-game="pong"><span aria-hidden="true">02</span><span data-i18n="game_pong">Pong (vs AI)</span></button><button type="button" class="arcade-tab" id="arcade-tab-dodge" aria-controls="arcade-panel-dodge" data-arcade-game="dodge"><span aria-hidden="true">03</span><span data-i18n="game_dodge">Dodge</span></button></div>
-                            <div class="game-card" id="arcade-panel-snake">
-                                <div class="arcade-game-heading">
-                                    <div><h3 id="snakeTitle" data-i18n="game_snake">Snake</h3><p class="arcade-game-description" data-i18n="arcade_snake_desc">Collect food. Keep your tail out of the way.</p></div>
-                                    <span class="arcade-score"><span data-i18n="score_label">Score</span><b id="snScore">0</b></span>
-                                </div>
-                                <div class="arcade-playfield">
-                                    <div class="game-wrap"><canvas id="snake" class="minigame" width="400" height="280" tabindex="0" aria-labelledby="snakeTitle" aria-describedby="snakeHint snStatus"><span data-i18n="canvas_fallback">This game requires a browser with canvas support.</span></canvas></div>
-                                </div>
-                                <div class="game-ui"><button id="snStart" class="btn primary" data-i18n="start_label" type="button">Start / resume</button><button id="snPause" class="btn" type="button" data-i18n="pause_label" disabled>Pause</button><button id="snReset" class="btn" data-i18n="reset_label" type="button">Reset</button></div>
-                                <p id="snakeHint" class="muted small" data-i18n="snake_hint">Arrow keys or WASD to move. Swipe on touch screens.</p>
-                                <p id="snStatus" class="game-status small" role="status" data-i18n="game_ready">Ready to play.</p>
+                    <div class="arcade-grid" data-arcade>
+                        <article class="game-card arcade-card" id="arcade-panel-snake">
+                            <div class="arcade-game-heading">
+                                <div><span class="arcade-card-index" aria-hidden="true">01</span><h3 id="snakeTitle" data-i18n="game_snake">Snake</h3><p class="arcade-game-description" data-i18n="arcade_snake_desc">Collect food. Keep your tail out of the way.</p></div>
+                                <span class="arcade-score"><span data-i18n="score_label">Score</span><b id="snScore">0</b></span>
                             </div>
-                            <div class="game-card" id="arcade-panel-pong">
-                                <div class="arcade-game-heading">
-                                    <div><h3 id="pongTitle" data-i18n="game_pong">Pong (vs AI)</h3><p class="arcade-game-description" data-i18n="arcade_pong_desc">You versus the AI. First to five wins.</p></div>
-                                    <span class="arcade-score"><span data-i18n="score_label">Score</span><b id="pgScore">0–0</b></span>
-                                </div>
-                                <div class="arcade-playfield">
-                                    <div class="game-wrap"><canvas id="pong" class="minigame" width="420" height="280" tabindex="0" aria-labelledby="pongTitle" aria-describedby="pongHint pgStatus"><span data-i18n="canvas_fallback">This game requires a browser with canvas support.</span></canvas></div>
-                                </div>
-                                <div class="game-ui"><button id="pgStart" class="btn primary" data-i18n="start_label" type="button">Start / resume</button><button id="pgPause" class="btn" type="button" data-i18n="pause_label" disabled>Pause</button><button id="pgReset" class="btn" data-i18n="reset_label" type="button">Reset</button></div>
-                                <p id="pongHint" class="muted small" data-i18n="pong_hint">Move with the pointer, touch, or W / S and the up / down arrows.</p>
-                                <p id="pgStatus" class="game-status small" role="status" data-i18n="game_ready">Ready to play.</p>
+                            <div class="arcade-playfield">
+                                <div class="game-wrap"><canvas id="snake" class="minigame" width="400" height="280" tabindex="0" aria-labelledby="snakeTitle" aria-describedby="snakeHint snStatus"><span data-i18n="canvas_fallback">This game requires a browser with canvas support.</span></canvas></div>
                             </div>
-                            <div class="game-card" id="arcade-panel-dodge">
-                                <div class="arcade-game-heading">
-                                    <div><h3 id="dodgeTitle" data-i18n="game_dodge">Dodge</h3><p class="arcade-game-description" data-i18n="arcade_dodge_desc">Keep moving. Survive as long as you can.</p></div>
-                                    <span class="arcade-score"><span data-i18n="time_label">Time</span><b id="dgTime">0.0s</b></span>
-                                </div>
-                                <div class="arcade-playfield">
-                                    <div class="game-wrap"><canvas id="dodge" class="minigame" width="420" height="280" tabindex="0" aria-labelledby="dodgeTitle" aria-describedby="dodgeHint dgStatus"><span data-i18n="canvas_fallback">This game requires a browser with canvas support.</span></canvas></div>
-                                </div>
-                                <div class="game-ui"><button id="dgStart" class="btn primary" data-i18n="start_label" type="button">Start / resume</button><button id="dgPause" class="btn" type="button" data-i18n="pause_label" disabled>Pause</button><button id="dgReset" class="btn" data-i18n="reset_label" type="button">Reset</button></div>
-                                <p id="dodgeHint" class="muted small" data-i18n="dodge_hint">WASD or arrow keys to move. On touch screens, drag to move.</p>
-                                <p id="dgStatus" class="game-status small" role="status" data-i18n="game_ready">Ready to play.</p>
+                            <div class="game-ui"><button id="snStart" class="btn primary" data-i18n="start_label" type="button">Start / resume</button><button id="snPause" class="btn" type="button" data-i18n="pause_label" disabled>Pause</button><button id="snReset" class="btn" data-i18n="reset_label" type="button">Reset</button></div>
+                            <p id="snakeHint" class="muted small" data-i18n="snake_hint">Arrow keys or WASD to move. Swipe on touch screens.</p>
+                            <div class="arcade-card-footer"><p id="snStatus" class="game-status small" role="status" data-i18n="game_ready">Ready to play.</p><button type="button" class="arcade-record-button" data-records-open="snake" aria-label="Open Snake leaderboard" aria-haspopup="dialog" aria-controls="arcadeRecordsDialog" hidden><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-trophy"></use></svg><span data-i18n="arcade_records">Leaderboard</span></button></div>
+                        </article>
+                        <article class="game-card arcade-card" id="arcade-panel-pong">
+                            <div class="arcade-game-heading">
+                                <div><span class="arcade-card-index" aria-hidden="true">02</span><h3 id="pongTitle" data-i18n="game_pong">Pong (vs AI)</h3><p class="arcade-game-description" data-i18n="arcade_pong_desc">You versus the AI. First to five wins.</p></div>
+                                <span class="arcade-score"><span data-i18n="score_label">Score</span><b id="pgScore">0–0</b></span>
                             </div>
-                        </div>
+                            <div class="arcade-playfield">
+                                <div class="game-wrap"><canvas id="pong" class="minigame" width="420" height="280" tabindex="0" aria-labelledby="pongTitle" aria-describedby="pongHint pgStatus"><span data-i18n="canvas_fallback">This game requires a browser with canvas support.</span></canvas></div>
+                            </div>
+                            <div class="game-ui"><button id="pgStart" class="btn primary" data-i18n="start_label" type="button">Start / resume</button><button id="pgPause" class="btn" type="button" data-i18n="pause_label" disabled>Pause</button><button id="pgReset" class="btn" data-i18n="reset_label" type="button">Reset</button></div>
+                            <p id="pongHint" class="muted small" data-i18n="pong_hint">Move with the pointer, touch, or W / S and the up / down arrows.</p>
+                            <div class="arcade-card-footer"><p id="pgStatus" class="game-status small" role="status" data-i18n="game_ready">Ready to play.</p><button type="button" class="arcade-record-button" data-records-open="pong" aria-label="Open Pong (vs AI) leaderboard" aria-haspopup="dialog" aria-controls="arcadeRecordsDialog" hidden><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-trophy"></use></svg><span data-i18n="arcade_records">Leaderboard</span></button></div>
+                        </article>
+                        <article class="game-card arcade-card" id="arcade-panel-dodge">
+                            <div class="arcade-game-heading">
+                                <div><span class="arcade-card-index" aria-hidden="true">03</span><h3 id="dodgeTitle" data-i18n="game_dodge">Dodge</h3><p class="arcade-game-description" data-i18n="arcade_dodge_desc">Keep moving. Survive as long as you can.</p></div>
+                                <span class="arcade-score"><span data-i18n="time_label">Time</span><b id="dgTime">0.0s</b></span>
+                            </div>
+                            <div class="arcade-playfield">
+                                <div class="game-wrap"><canvas id="dodge" class="minigame" width="420" height="280" tabindex="0" aria-labelledby="dodgeTitle" aria-describedby="dodgeHint dgStatus"><span data-i18n="canvas_fallback">This game requires a browser with canvas support.</span></canvas></div>
+                            </div>
+                            <div class="game-ui"><button id="dgStart" class="btn primary" data-i18n="start_label" type="button">Start / resume</button><button id="dgPause" class="btn" type="button" data-i18n="pause_label" disabled>Pause</button><button id="dgReset" class="btn" data-i18n="reset_label" type="button">Reset</button></div>
+                            <p id="dodgeHint" class="muted small" data-i18n="dodge_hint">WASD or arrow keys to move. On touch screens, drag to move.</p>
+                            <div class="arcade-card-footer"><p id="dgStatus" class="game-status small" role="status" data-i18n="game_ready">Ready to play.</p><button type="button" class="arcade-record-button" data-records-open="dodge" aria-label="Open Dodge leaderboard" aria-haspopup="dialog" aria-controls="arcadeRecordsDialog" hidden><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-trophy"></use></svg><span data-i18n="arcade_records">Leaderboard</span></button></div>
+                        </article>
+                    </div>
+                    <dialog class="records-dialog" id="arcadeRecordsDialog" aria-labelledby="rankTitle">
                         <aside class="service-panel arcade-ranking" id="arcadeRanking" hidden aria-labelledby="rankTitle">
-                            <div class="service-heading"><h3 id="rankTitle" data-i18n="rank_title">Arcade records</h3><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-trophy"></use></svg></div>
-                            <div class="ranking-game"><span id="rankGameName">Snake</span><button type="button" id="rankRefresh" class="btn"><span data-i18n="rank_refresh">Refresh records</span></button></div>
-                            <div class="rank-filter" hidden><label for="rankGame" data-i18n="rank_game">Game</label><select id="rankGame"><option value="snake" data-i18n="game_snake">Snake</option><option value="pong" data-i18n="game_pong">Pong (vs AI)</option><option value="dodge" data-i18n="game_dodge">Dodge</option></select></div>
+                            <div class="service-heading"><h3 id="rankTitle" data-i18n="rank_title">Arcade records</h3><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-trophy"></use></svg><button type="button" class="records-close" data-records-close aria-label="Close leaderboard" data-i18n-aria-label="arcade_close_records"><span aria-hidden="true">×</span></button></div>
+                            <div class="records-toolbar">
+                                <div class="rank-filter"><label for="rankGame" data-i18n="rank_game">Game</label><select id="rankGame"><option value="snake" data-i18n="game_snake">Snake</option><option value="pong" data-i18n="game_pong">Pong (vs AI)</option><option value="dodge" data-i18n="game_dodge">Dodge</option></select></div>
+                                <button type="button" id="rankRefresh" class="btn"><span data-i18n="rank_refresh">Refresh records</span></button>
+                            </div>
                             <div class="ranking-empty" id="rankEmpty"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-trophy"></use></svg><p id="rankListStatus" class="service-status" role="status"></p></div>
                             <div class="ranking-table" id="rankTable" hidden><table><caption class="sr-only" data-i18n="rank_title">Arcade records</caption><thead><tr><th scope="col">#<span class="sr-only" data-i18n="rank_position">Position</span></th><th scope="col" data-i18n="rank_name">Nickname</th><th scope="col" data-i18n="rank_score">Result</th><th scope="col" data-i18n="rank_date">Date</th></tr></thead><tbody id="rankRows"></tbody></table></div>
                             <details class="arcade-submit" id="rankSubmission">
@@ -494,7 +493,7 @@
                             </details>
                             <details class="service-explainer"><summary data-i18n="rank_how">How are records stored?</summary><p data-i18n="rank_how_text">Completed rounds are sent to an API, validated and stored in a SQL database. Only the best result per game and nickname is kept. This is a casual ranking.</p></details>
                         </aside>
-                    </div>
+                    </dialog>
                 </div>
             </section>
             <section id="experience" aria-labelledby="experienceTitle">
