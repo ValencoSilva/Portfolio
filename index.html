@@ -12,7 +12,7 @@
         <meta property="og:description" content="Software and game development portfolio by Valenco Guelere e Silva. Explore projects in C#, C++, Java, gameplay systems, AI and networking.">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
         <script src="assets/js/theme-init.js"></script>
         <link rel="stylesheet" href="assets/css/styles.css">
         <link rel="stylesheet" href="assets/css/gameplay-lab.css">
@@ -36,6 +36,7 @@
         <script src="assets/js/gameplay-lab.js" defer></script>
         <script src="assets/js/perspective-models.js" defer></script>
         <script src="assets/js/perspectives.js" defer></script>
+        <script src="assets/js/interest-labs.js" defer></script>
     </head>
     <body>
 <svg class="profile-icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -88,14 +89,11 @@
         <main id="main" tabindex="-1">
             <section id="home" class="hero">
                 <div class="perspective-shell container" data-perspective-selector hidden>
-                    <div class="perspective-heading"><p data-i18n="mode_label" >Explore a different side</p><span aria-hidden="true">01 — 06</span></div>
-                    <div class="perspective-options" role="group" data-i18n-aria-label="mode_label" aria-label="Explore a different side"><button type="button" class="perspective-button" data-perspective="standard" aria-pressed="true"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-code"></use></svg><span data-i18n="mode_standard" >Standard</span></button><button type="button" class="perspective-button" data-perspective="game" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-gamepad"></use></svg><span data-i18n="mode_game" >Game dev</span></button><button type="button" class="perspective-button" data-perspective="ai" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-chip"></use></svg><span data-i18n="mode_ai" >AI</span></button><button type="button" class="perspective-button" data-perspective="backend" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-server"></use></svg><span data-i18n="mode_backend" >Backend</span></button><button type="button" class="perspective-button" data-perspective="ui" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-layout"></use></svg><span data-i18n="mode_ui" >UI/UX</span></button><button type="button" class="perspective-button" data-perspective="tools" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-tools"></use></svg><span data-i18n="mode_tools" >Developer tools</span></button></div>
-                    <p data-i18n="mode_hint" class="perspective-hint">Same developer. Different perspectives. Choose one.</p>
+                    <div class="perspective-options" role="group" data-i18n-aria-label="mode_label" aria-label="Visual style"><button type="button" class="perspective-button" data-perspective="standard" aria-pressed="true"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-code"></use></svg><span data-i18n="mode_standard" >Standard</span></button><button type="button" class="perspective-button" data-perspective="game" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-gamepad"></use></svg><span data-i18n="mode_game" >Game dev</span></button><button type="button" class="perspective-button" data-perspective="ai" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-chip"></use></svg><span data-i18n="mode_ai" >AI</span></button><button type="button" class="perspective-button" data-perspective="backend" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-server"></use></svg><span data-i18n="mode_backend" >Backend</span></button><button type="button" class="perspective-button" data-perspective="ui" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-layout"></use></svg><span data-i18n="mode_ui" >UI/UX</span></button><button type="button" class="perspective-button" data-perspective="tools" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-tools"></use></svg><span data-i18n="mode_tools" >Developer tools</span></button></div>
                     <p class="sr-only" id="perspectiveStatus" role="status"></p>
                 </div>
                 <div class="container hero-grid">
                     <div class="hero-left">
-                        <div class="perspective-note" data-perspective-note hidden></div>
                         <span class="hero-kicker" data-i18n="chip_role">&gt; Software &amp; Game Developer</span>
                         <h1 class="title-xxl"> <span data-i18n="hero_greeting">Hi, I’m</span> <span class="h-accent" id="heroName">Valenco Guelere e Silva</span> </h1>
                         <p class="muted" data-i18n="hero_blurb">I make programming fun, like challenging myself to make a game just using Notepad and Paint.</p>
@@ -152,19 +150,20 @@
                         </aside>
                         <aside class="perspective-demo" id="demo-ai" data-demo="ai" aria-labelledby="demo-title-ai" hidden>
                             <header class="demo-heading">
-                                <div><span class="demo-eyebrow">linear-classifier.js</span><h2 data-i18n="demo_ai_title" id="demo-title-ai">Teach a classifier</h2></div>
+                                <div><span class="demo-eyebrow">npc-controller.js</span><h2 data-i18n="ai2_title" id="demo-title-ai">Decision lab</h2></div>
                                 <svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-chip"></use></svg>
                             </header>
-                            <p data-i18n="demo_ai_desc" class="demo-description">Mark examples A or B, then train a real linear classifier in your browser.</p>
-                            <div class="ai-toolbar"><label for="aiClass"><span data-i18n="demo_ai_class" >Class to add</span></label><select id="aiClass"><option value="0">A</option><option value="1">B</option></select></div>
-                            <div class="ai-plot" role="group" data-i18n-aria-label="demo_ai_plot" aria-label="Training examples" data-ai-plot></div>
-                            <div class="demo-actions"><button type="button" class="btn primary" data-ai-train><span data-i18n="demo_ai_train" >Train +40 epochs</span></button><button type="button" class="btn" data-ai-reset><span data-i18n="demo_reset" >Reset</span></button></div>
-                            <div class="demo-metrics">
-                                <div><span data-i18n="demo_ai_epochs" >Epochs</span><b data-ai-epochs>0</b></div>
-                                <div><span data-i18n="demo_ai_accuracy" >Training accuracy</span><b data-ai-accuracy>50%</b></div>
+                            <p data-i18n="ai2_desc" class="demo-description">Move the target. Change health and vision. Watch the NPC decide.</p>
+                            <div class="npc-arena"><button type="button" class="npc-stage" data-npc-stage aria-label="Move the target with a click, drag or arrow keys." data-i18n-aria-label="ai2_stage"><canvas width="400" height="190" aria-hidden="true"></canvas></button><span class="arena-coordinate" aria-hidden="true">WORLD / 400 × 190</span></div>
+                            <div class="npc-state-machine" aria-label="NPC states" data-i18n-aria-label="ai2_states"><span data-npc-state="patrol"><span data-i18n="ai2_patrol" >Patrol</span></span><b aria-hidden="true">→</b><span data-npc-state="chase"><span data-i18n="ai2_chase" >Chase</span></span><b aria-hidden="true">→</b><span data-npc-state="retreat"><span data-i18n="ai2_retreat" >Retreat</span></span></div>
+                            <div class="npc-tuning"><label for="npcHealth"><span data-i18n="ai2_health" >Health</span><output for="npcHealth" data-npc-health-value>75%</output><input id="npcHealth" type="range" min="0" max="100" value="75"></label><label for="npcVision"><span data-i18n="ai2_vision" >Vision</span><output for="npcVision" data-npc-vision-value>140px</output><input id="npcVision" type="range" min="60" max="250" value="140"></label></div>
+                            <div class="demo-actions"><button type="button" class="btn primary" data-npc-play><span data-i18n="ai2_play" >Run</span></button><button type="button" class="btn" data-npc-step><span data-i18n="ai2_step" >Step</span></button><button type="button" class="demo-link" data-npc-reset><span data-i18n="demo_reset" >Reset</span></button></div>
+                            <div class="npc-live">
+                                <div><span data-i18n="ai2_logic" >Decision in real time</span><b data-npc-decision></b></div>
+                                <code data-npc-rule></code>
+                                <div class="npc-distance"><span data-i18n="ai2_distance" >Distance</span><b data-npc-distance></b></div>
                             </div>
-                            <pre class="demo-code"><code>p = sigmoid(w.x * x + w.y * y + b);</code></pre>
-                            <p data-i18n="demo_ai_note" class="demo-footnote">Colored cells show predictions; letters are your examples. Accuracy is measured on these examples, not on unseen data.</p>
+                            <p data-i18n="ai2_note" class="demo-footnote">Rule-based game AI · state machine. The circle is the target; the diamond is the NPC.</p>
                         </aside>
                         <aside class="perspective-demo" id="demo-backend" data-demo="backend" aria-labelledby="demo-title-backend" hidden>
                             <header class="demo-heading">
@@ -186,31 +185,53 @@
                         </aside>
                         <aside class="perspective-demo" id="demo-ui" data-demo="ui" aria-labelledby="demo-title-ui" hidden>
                             <header class="demo-heading">
-                                <div><span class="demo-eyebrow">component.css</span><h2 data-i18n="demo_ui_title" id="demo-title-ui">Component studio</h2></div>
+                                <div><span class="demo-eyebrow">interface.studio</span><h2 data-i18n="ui2_title" id="demo-title-ui">Interface lab</h2></div>
                                 <svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-layout"></use></svg>
                             </header>
-                            <p data-i18n="demo_ui_desc" class="demo-description">Adjust a real component and inspect the CSS behind it.</p>
-                            <div class="ui-controls"><label for="demoRadius"><span data-i18n="demo_ui_radius" >Corners</span><output id="radiusValue">18px</output><input id="demoRadius" type="range" min="0" max="28" value="18"></label><label for="demoSpace"><span data-i18n="demo_ui_space" >Spacing</span><output id="spaceValue">20px</output><input id="demoSpace" type="range" min="12" max="28" value="20"></label></div>
-                            <div class="ui-arrangement"><span><span data-i18n="demo_ui_layout" >Arrangement</span></span><button type="button" data-ui-layout="grid" aria-pressed="true"><span data-i18n="demo_ui_grid" >Grid</span></button><button type="button" data-ui-layout="list" aria-pressed="false"><span data-i18n="demo_ui_list" >List</span></button></div>
-                            <div class="ui-preview" data-ui-preview>
-                                <div class="ui-preview-card">
-                                    <div class="ui-preview-art" aria-hidden="true"><span></span><b></b><i></i></div>
-                                    <div><span class="demo-eyebrow"><span data-i18n="demo_ui_preview" >Preview</span></span><h3 data-i18n="demo_ui_card" >Your next idea</h3><p data-i18n="demo_ui_copy" >Small details. Better experiences.</p><button type="button" class="btn primary" data-ui-try><span data-i18n="demo_ui_button" >Try the button</span></button></div>
+                            <p data-i18n="ui2_desc" class="demo-description">Explore the same interface as a wireframe or finished design.</p>
+                            <div class="studio-tabs" role="group" data-i18n-aria-label="ui2_title" aria-label="Interface lab"><button type="button" data-studio-view="design" aria-pressed="true"><span data-i18n="ui2_design" >Design</span></button><button type="button" data-studio-view="wireframe" aria-pressed="false"><span data-i18n="ui2_wireframe" >Wireframe</span></button></div>
+                            <div class="studio-workspace" data-studio-workspace>
+                                <div class="studio-canvas">
+                                    <div class="studio-measure" aria-hidden="true"><span>↔ auto layout</span><span>320</span></div>
+                                    <div class="studio-component" data-studio-component>
+                                        <div class="studio-avatar" aria-hidden="true">VS</div>
+                                        <span class="studio-role" data-i18n="chip_role">Software &amp; Game Developer</span>
+                                        <h3>Valenco Silva</h3>
+                                        <div class="studio-tech"><span>C#</span><span>C++</span><span>Java</span></div>
+                                        <a href="#projects" class="studio-action" data-i18n="cta_view_projects">View projects</a>
+                                    </div>
                                 </div>
                             </div>
-                            <pre class="demo-code"><code data-ui-code></code></pre>
+                            <div class="studio-inspector">
+                                <div class="studio-control">
+                                    <span><span data-i18n="ui2_palette" >Palette</span></span>
+                                    <div class="studio-swatches" role="group" data-i18n-aria-label="ui2_palette" aria-label="Palette"><button type="button" data-studio-palette="violet" aria-pressed="true" data-i18n-aria-label="ui2_violet" aria-label="Violet"></button><button type="button" data-studio-palette="coral" aria-pressed="false" data-i18n-aria-label="ui2_coral" aria-label="Coral"></button><button type="button" data-studio-palette="ocean" aria-pressed="false" data-i18n-aria-label="ui2_ocean" aria-label="Ocean"></button></div>
+                                </div>
+                                <div class="studio-control">
+                                    <span><span data-i18n="ui2_density" >Density</span></span>
+                                    <div><button type="button" data-studio-density="comfortable" aria-pressed="true"><span data-i18n="ui2_comfort" >Comfortable</span></button><button type="button" data-studio-density="compact" aria-pressed="false"><span data-i18n="ui2_compact" >Compact</span></button></div>
+                                </div>
+                                <div class="studio-control">
+                                    <span><span data-i18n="ui2_alignment" >Alignment</span></span>
+                                    <div><button type="button" data-studio-align="left" aria-pressed="true"><span data-i18n="ui2_left" >Left</span></button><button type="button" data-studio-align="center" aria-pressed="false"><span data-i18n="ui2_center" >Center</span></button></div>
+                                </div>
+                            </div>
+                            <div class="studio-contrast"><span data-i18n="ui2_contrast" >Button contrast</span><b data-studio-contrast></b></div>
+                            <pre class="demo-code"><code data-studio-code></code></pre>
                         </aside>
                         <aside class="perspective-demo" id="demo-tools" data-demo="tools" aria-labelledby="demo-title-tools" hidden>
                             <header class="demo-heading">
-                                <div><span class="demo-eyebrow">config.json</span><h2 data-i18n="demo_tools_title" id="demo-title-tools">JSON workbench</h2></div>
+                                <div><span class="demo-eyebrow">repository.graph</span><h2 data-i18n="git2_title" id="demo-title-tools">Git graph lab</h2></div>
                                 <svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-tools"></use></svg>
                             </header>
-                            <p data-i18n="demo_tools_desc" class="demo-description">Edit, validate and format. Real tools, running locally.</p>
-                            <div class="editor-heading"><label for="jsonSource"><span data-i18n="demo_tools_source" >JSON source</span></label><span aria-hidden="true">JSON · UTF-8</span></div>
-                            <textarea id="jsonSource" spellcheck="false" maxlength="8000" rows="8">{"developer":"Valenco","skills":["C#","C++","Java"],"curious":true}</textarea>
-                            <div class="demo-actions"><button type="button" class="btn primary" data-json-run><span data-i18n="demo_tools_run" >Validate &amp; format</span></button><button type="button" class="btn" data-json-break><span data-i18n="demo_tools_break" >Try an error</span></button><button type="button" class="demo-link" data-json-reset><span data-i18n="demo_reset" >Reset</span></button></div>
-                            <div class="tools-checks" aria-hidden="true"><span data-check="parse">01 parse</span><span data-check="format">02 format</span><span data-check="report">03 report</span></div>
-                            <p class="demo-result" data-json-status role="status"></p>
+                            <p data-i18n="git2_desc" class="demo-description">Create a history. Branch, switch context and bring changes together.</p>
+                            <div class="git-branch-picker"><label for="gitBranch"><span data-i18n="git2_branch" >Active branch</span></label><select id="gitBranch"><option value="main">main</option></select><span data-git-head>HEAD → main</span></div>
+                            <div class="git-graph-wrap"><svg class="git-graph" viewBox="0 0 400 190" role="img" data-i18n-aria-label="git2_graph" aria-label="Commit graph and branch heads" data-git-graph></svg></div>
+                            <ol class="sr-only" data-git-history></ol>
+                            <div class="demo-actions git-actions"><button type="button" class="btn primary" data-git-commit>commit</button><button type="button" class="btn" data-git-create><span data-i18n="git2_create" >Create branch</span></button><button type="button" class="btn" data-git-merge><span data-i18n="git2_merge" >Merge into main</span></button><button type="button" class="demo-link" data-git-reset><span data-i18n="demo_reset" >Reset</span></button></div>
+                            <div class="git-console"><span aria-hidden="true">$</span><code data-git-command>git init</code></div>
+                            <p class="demo-result" role="status" data-git-status></p>
+                            <p data-i18n="git2_note" class="demo-footnote">Local Git model. No commands run against the portfolio repository. Limit: 12 commits.</p>
                         </aside>
                     </div>
                 </div>
@@ -230,13 +251,17 @@
                         </div>
                         <div class="interest-panel">
                             <div class="profile-panel-heading"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-code"></use></svg><h3 data-i18n="focus_title">Areas of interest</h3></div>
-                            <p data-i18n="mode_interest_hint" class="interest-mode-hint">Select an area to explore its visual world and interactive lab.</p>
                             <ul class="focus-modules">
-                                <li><button type="button" class="focus-module perspective-interest" data-perspective="game" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-gamepad"></use></svg><span data-i18n="mode_game" >Game dev</span><span aria-hidden="true">↗</span></button></li>
-                                <li><button type="button" class="focus-module perspective-interest" data-perspective="ai" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-chip"></use></svg><span data-i18n="mode_ai" >AI</span><span aria-hidden="true">↗</span></button></li>
-                                <li><button type="button" class="focus-module perspective-interest" data-perspective="backend" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-server"></use></svg><span data-i18n="mode_backend" >Backend</span><span aria-hidden="true">↗</span></button></li>
-                                <li><button type="button" class="focus-module perspective-interest" data-perspective="ui" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-layout"></use></svg><span data-i18n="mode_ui" >UI/UX</span><span aria-hidden="true">↗</span></button></li>
-                                <li><button type="button" class="focus-module perspective-interest" data-perspective="tools" aria-pressed="false"><svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-tools"></use></svg><span data-i18n="mode_tools" >Developer tools</span><span aria-hidden="true">↗</span></button></li>
+                                <li class="focus-module focus-gameplay">
+                                    <svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-gamepad"></use></svg>
+                                    <div><strong data-i18n="focus_gameplay">Gameplay programming</strong><p data-i18n="focus_gameplay_desc">Movement, rules and game states.</p></div>
+                                </li>
+                                <li class="focus-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-code"></use></svg><span data-i18n="focus_software">Software development</span></li>
+                                <li class="focus-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-web"></use></svg><span data-i18n="focus_webgame">Web &amp; games</span></li>
+                                <li class="focus-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-server"></use></svg><span data-i18n="focus_backend">Backend</span></li>
+                                <li class="focus-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-chip"></use></svg><span data-i18n="focus_ai">AI</span></li>
+                                <li class="focus-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-tools"></use></svg><span data-i18n="focus_tools">Developer tools</span></li>
+                                <li class="focus-module"><svg class="profile-icon" aria-hidden="true" focusable="false"><use href="#profile-icon-layout"></use></svg><span data-i18n="focus_uiux">UI/UX</span></li>
                             </ul>
                         </div>
                     </div>

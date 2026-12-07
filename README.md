@@ -100,31 +100,33 @@ from the footer and automatically respects reduced-motion preferences.
 
 ## Visual perspectives
 
-The hero selector and About interest buttons share six perspectives: Standard,
-Game dev, AI, Backend, UI/UX and Developer tools. Selection changes display type,
-palette, panel shapes, project layouts and background geometry. It does not
-filter or rewrite the portfolio. Light/dark and language stay independent.
-The chosen perspective is saved locally; a first visit starts in Standard.
+The hero contains six selector buttons, without decorative captions. About
+retains its original static interest list. A first visit starts in Standard;
+the chosen perspective is saved locally. Language and light/dark are independent.
 
-The hero lab changes with the perspective:
+Visual worlds: pixel typography and neon edges for Game dev, a green terminal
+for Backend, cyan nodes for AI, a pink/violet editorial canvas for UI/UX, and
+a blue drafting grid with yellow annotations for Developer tools. Text and
+project order remain intact; each mode includes both light and dark palettes.
 
-- Standard composes real array filter, map and numeric sort operations.
-- Game dev keeps the existing movement lab and live physics rules.
-- AI trains logistic regression with batch gradient descent using visitor labels.
-  Accuracy refers only to the labeled training examples, not generalization.
-- Backend simulates local routing, controller and repository steps. It displays
-  real portfolio IDs, but does not make a request or write to the public API.
-- UI/UX adjusts a rendered component's radius, padding and grid/flex arrangement.
-- Developer tools parses and formats JSON without executing user input.
+- Standard composes real array filter/map/sort operations.
+- Game dev retains the movement lab with visible physics rules.
+- AI is a local NPC state machine: move its target, adjust health/vision and
+  inspect patrol, chase and retreat decisions. It is rule-based game AI.
+- Backend retains the explicit local request simulation.
+- UI/UX switches a portfolio card between design and wireframe, changes palette,
+  density and alignment, and calculates contrast from the rendered button colors.
+- Developer tools models a Git DAG with branch pointers, fast-forward merges,
+  two-parent merges, checkout and a 12-commit bound. It never runs repository commands.
 
-The five new labs make no network calls and need no API keys. The existing
-semantic project search and public arcade records continue using Cloudflare.
-Animations respect the background pause and reduced-motion preferences. Hidden
-movement labs suspend; request-stage timers cancel when leaving the mode.
-Without JavaScript the selector stays hidden and the movement lab is the fallback.
+These labs make no network calls or database writes. The existing Cloudflare
+project search and public arcade records remain separate. The NPC runs only
+after Play, pauses when hidden/offscreen or on a mode change, and offers manual
+steps under reduced motion. Backgrounds respect pause and reduced motion.
 
-`assets/css/perspectives.css` owns the visual variants; `assets/js/perspectives.js`
-owns selection and UI wiring; `assets/js/perspective-models.js` owns computations.
+`assets/css/perspectives.css` contains the variants; `perspectives.js` handles
+selection, Standard and Backend; `interest-labs.js` handles the three other labs;
+`perspective-models.js` contains the testable computations.
 
 ## Tests
 

@@ -63,36 +63,63 @@
     }
 
     function perspectiveScene(mode) {
-        const edge = Math.max(18, Math.min(130, (width - 1180) * .2));
-        const count = width < 700 ? 2 : 4;
-        for (let side = 0; side < 2; side++) {
-            for (let index = 0; index < count; index++) {
-                const x = side ? width - edge - 22 : edge;
-                const y = height * (.18 + index * .21) + Math.sin(time * .3 + index) * 7;
-                const color = index % 2 ? colors.mint : colors.lavender;
-                if (mode === 'ai') {
-                    const vertices = [[x, y], [x + 23, y - 16], [x + 34, y + 17], [x + 7, y + 30]];
-                    path(vertices, color, .17, true);
-                    path([vertices[0], vertices[2]], color, .14);
-                    context.globalAlpha = .38; context.fillStyle = color;
-                    vertices.forEach(([vx, vy]) => context.fillRect(vx - 2, vy - 2, 4, 4));
-                } else if (mode === 'ui') {
-                    path([[x, y], [x + 28, y], [x + 28, y + 33], [x, y + 33]], color, .16, true);
-                    path([[x - 5, y + 8], [x + 34, y + 8]], color, .25);
-                    for (const [vx, vy] of [[x,y],[x+28,y+33]]) path([[vx-3,vy-3],[vx+3,vy-3],[vx+3,vy+3],[vx-3,vy+3]], color, .35, true);
-                } else if (mode === 'backend') {
-                    path([[x, y], [x + 26, y], [x + 26, y + 19], [x + 8, y + 19], [x + 8, y + 40]], color, .2);
-                    const offset = (time * 13 + index * 9) % 26;
-                    context.globalAlpha = .5; context.fillStyle = color; context.fillRect(x + offset, y - 1.5, 3, 3);
+        if (mode === 'ai') {
+            const count = width < 700 ? 13 : 30;
+            const points = Array.from({ length: count }, (_, i) => [
+                ((i * .6180339) % 1) * width + Math.sin(time * .12 + i) * 10,
+                ((i * .381966 + .13) % 1) * height + Math.cos(time * .1 + i) * 8,
+            ]);
+            points.forEach(([x,y], i) => {
+                for (let j=i+1; j<count; j++) {
+                    const [nx,ny]=points[j], distance=(x-nx)**2+(y-ny)**2;
+                    if(distance<180**2)path([[x,y],[nx,ny]],colors.mint,.12*(1-distance/180**2));
+                }
+                path([[x-2,y],[x+2,y]],colors.mint,.45);
+                path([[x,y-2],[x,y+2]],colors.mint,.45);
+            });
+        } else if (mode === 'backend') {
+            const columns=width<700?8:22;
+            context.font='12px ui-monospace';
+            for(let col=0;col<columns;col++) {
+                const x=(col+.5)*width/columns;
+                path([[x,0],[x,height]],colors.line,.045);
+                for(let row=0;row<7;row++) {
+                    const y=(time*13+col*39+row*height/7)%height;
+                    context.globalAlpha=.1+(row%3)*.035;context.fillStyle=colors.mint;
+                    context.fillText('01{}<>/'[(col*7+row*3)%7],x,y);
+                }
+            }
+        } else if (mode === 'game') {
+            const count=width<700?7:18;
+            for(let i=0;i<count;i++) {
+                const x=Math.round(((i*.618+.03)%1)*width);
+                const y=Math.round(((i*.383+.09)%1)*height+Math.sin(time*.25+i)*3);
+                const size=i%3===0?5:2, color=i%2?colors.mint:colors.lavender;
+                path([[x-size,y],[x+size,y],[x+size,y+size*2],[x-size,y+size*2]],color,.19,true,true);
+            }
+        } else if (mode === 'tools') {
+            const edge=width<700?8:24;
+            for(let y=40;y<height;y+=80) {
+                path([[edge,y],[edge+9,y]],colors.mint,.26);
+                path([[edge+4,y-5],[edge+4,y+5]],colors.mint,.26);
+                path([[width-edge-9,y],[width-edge,y]],colors.lavender,.3);
+            }
+            const y=height*.88;
+            path([[width*.3,y],[width*.3+65+Math.sin(time*.2)*10,y]],colors.mint,.12);
+        } else {
+            const edge=Math.max(15,Math.min(100,(width-1180)*.2));
+            for(let side=0;side<2;side++)for(let i=0;i<(width<700?2:4);i++) {
+                const x=side?width-edge-24:edge,y=height*(.16+i*.23);
+                if(mode==='ui') {
+                    path([[x,y],[x+22,y],[x+22,y+22],[x,y+22]],colors.lavender,.12,true);
                 } else {
-                    path([[x + 9, y], [x, y + 8], [x + 9, y + 16]], color, .3);
-                    path([[x + 24, y], [x + 33, y + 8], [x + 24, y + 16]], color, .3);
-                    if (mode === 'tools') path([[x, y + 31], [x + 14 + 8 * Math.sin(time), y + 31]], color, .3);
-                    else path([[x + 13, y + 21], [x + 20, y - 5]], color, .23);
+                    const shift=Math.sin(time*.2+i)*3;
+                    path([[x+8,y+shift],[x,y+8+shift],[x+8,y+16+shift]],colors.lavender,.25);
+                    path([[x+24,y+shift],[x+32,y+8+shift],[x+24,y+16+shift]],colors.lavender,.25);
                 }
             }
         }
-        context.globalAlpha = 1;
+        context.globalAlpha=1;
     }
 
     function draw() {
@@ -101,8 +128,8 @@
         context.clearRect(0, 0, width, height);
         context.lineWidth = 1;
         context.lineJoin = 'round';
-        const mode = root.dataset.perspective || 'game';
-        if (mode !== 'game') { perspectiveScene(mode); return; }
+        const mode = root.dataset.perspective;
+        if (mode) { perspectiveScene(mode); return; }
         const horizon = height * .76;
         for (let i = -9; i <= 9; i++) {
             path([[width / 2 + i * 23, horizon], [width / 2 + i * 145, height + 20]], colors.line, .19);

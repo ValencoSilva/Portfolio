@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
-const { transform, classifier, route, formatJSON } = require('../assets/js/perspective-models.js');
+const { transform, npc, route, contrast, gitGraph } = require('../assets/js/perspective-models.js');
 const root = path.resolve(__dirname, '..');
 
 test('array pipeline composes filter, map and numeric sort without mutating input', () => {
@@ -14,21 +14,28 @@ test('array pipeline composes filter, map and numeric sort without mutating inpu
     assert.deepEqual(input, [8, 3, 12, 5, 2, 9]);
 });
 
-test('classifier learns from labels rather than returning a scripted accuracy', () => {
-    const points = [-1, -.8, -.6, .6, .8, 1].map(x => ({ x, y: 0, label: Number(x > 0) }));
-    const model = classifier();
-    assert.equal(model.accuracy(points), .5);
-    model.train(points);
-    assert.equal(model.epochs, 40);
-    assert.equal(model.accuracy(points), 1);
-    assert.ok(model.predict(.7, 0) > .8);
-    const reversed = points.map(point => ({ ...point, label: 1 - point.label }));
-    model.train(reversed, 200);
-    assert.equal(model.accuracy(reversed), 1);
-    assert.ok(model.predict(.7, 0) < .2);
-    model.train([]);
-    assert.equal(model.epochs, 240);
-    assert.equal(model.accuracy([]), null);
+test('NPC decisions respond to visibility and health with retreat taking priority', () => {
+    const model = npc();
+    assert.equal(model.decision(), 'patrol');
+    model.target(140, 105);
+    assert.equal(model.decision(), 'chase');
+    model.agent.health = 20;
+    assert.equal(model.decision(), 'retreat');
+    model.target(388, 178); model.agent.vision = 60;
+    assert.equal(model.decision(), 'patrol');
+});
+
+test('NPC movement chases or retreats, clamps time and stays inside the arena', () => {
+    const model = npc(); model.target(150, 105);
+    let before = model.distance(); model.step(.1);
+    assert.ok(model.distance() < before);
+    model.agent.health = 10;
+    before = model.distance(); model.step(.1);
+    assert.ok(model.distance() > before);
+    model.target(-400, 999);
+    assert.deepEqual(model.agent.target, { x:12, y:178 });
+    for (let i=0;i<3000;i++) model.step(10);
+    assert.ok(model.agent.x>=12 && model.agent.x<=388 && model.agent.y>=12 && model.agent.y<=178);
 });
 
 test('API simulation distinguishes repository, health and missing routes', () => {
@@ -43,15 +50,38 @@ test('API simulation distinguishes repository, health and missing routes', () =>
     assert.deepEqual(route('GET /missing', projects).trace, [0, 3]);
 });
 
-test('JSON tool reports real UTF-8 size and rejects invalid input without executing it', () => {
-    const formatted = formatJSON('{"nome":"João","ativo":true}');
-    assert.equal(formatted.ok, true);
-    assert.equal(formatted.keys, 2);
-    assert.equal(formatted.bytes, Buffer.byteLength(formatted.formatted, 'utf8'));
-    assert.deepEqual(JSON.parse(formatted.formatted), { nome: 'João', ativo: true });
-    for (const value of ['{"a":}', 'alert(1)', '{"a":1,}', '']) assert.equal(formatJSON(value).ok, false);
-    assert.equal(formatJSON('null').keys, 0);
-    assert.equal(formatJSON('[1,2]').keys, 2);
+test('Git models a divergent branch and a two-parent merge into main', () => {
+    const git = gitGraph();
+    git.branch(); git.commit();
+    assert.equal(git.merge().kind, 'need_main');
+    git.checkout('main'); git.commit();
+    assert.equal(git.merge().kind, 'merge');
+    const state=git.state();
+    assert.equal(state.heads.main,3);
+    assert.equal(state.heads.feature,1);
+    assert.deepEqual(state.commits[3].parents,[2,1]);
+    assert.equal(state.active,'main');
+    assert.equal(git.merge().kind,'same');
+    state.commits[0].parents.push(999);
+    assert.deepEqual(git.state().commits[0].parents,[], 'snapshots must not mutate the model');
+});
+
+test('Git handles fast-forward, rejects unknown branches, and bounds commit growth', () => {
+    const git=gitGraph();
+    assert.equal(git.checkout('missing').ok,false);
+    git.branch();git.commit();git.checkout('main');
+    assert.equal(git.merge().kind,'fast-forward');
+    assert.equal(git.state().commits.length,2);
+    for(let i=0;i<20;i++)git.commit();
+    assert.equal(git.state().commits.length,12);
+    assert.equal(git.commit().kind,'limit');
+    assert.equal(gitGraph().state().commits.length,1);
+});
+
+test('interface contrast measures actual colors and the supplied palettes pass AA', () => {
+    assert.equal(contrast('#000000','#ffffff'),21);
+    assert.equal(contrast('#333333','#333333'),1);
+    for(const color of ['#6530d6','#a43754','#006579']) assert.ok(contrast(color,'#ffffff')>=4.5);
 });
 
 test('saved perspectives restore before paint, invalid values keep the Standard default', () => {

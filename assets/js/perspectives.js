@@ -6,9 +6,8 @@
     if (!selector || !window.PortfolioPerspectiveModels) return;
     const models = window.PortfolioPerspectiveModels;
     const modes = ['standard', 'game', 'ai', 'backend', 'ui', 'tools'];
-    const buttons = [...document.querySelectorAll('[data-perspective]')].filter(node => node.tagName === 'BUTTON');
+    const buttons = [...selector.querySelectorAll('button[data-perspective]')];
     const panels = [...document.querySelectorAll('[data-demo]')];
-    const note = document.querySelector('[data-perspective-note]');
     const status = document.getElementById('perspectiveStatus');
     const text = (key, values = {}) => Object.entries(values).reduce((value, [name, replacement]) => value.replaceAll(`{${name}}`, replacement),
         (window.PortfolioLocales[root.lang.split('-')[0]] || window.PortfolioLocales.en)[key] || key);
@@ -38,7 +37,6 @@
             document.querySelector('[data-response-code]').textContent = response?.code || '—';
         }
         buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.perspective === mode)));
-        note.hidden = false; note.textContent = text(`mode_${mode}_note`);
         if (announce) status.textContent = text('mode_changed', { mode: text(`mode_${mode}`) });
         try { localStorage.setItem('portfolio-perspective', mode); } catch { /* Optional preference. */ }
         document.dispatchEvent(new CustomEvent('portfolio:perspectivechange', { detail: { mode } }));
@@ -47,10 +45,6 @@
     }
     buttons.forEach(button => button.addEventListener('click', () => {
         select(button.dataset.perspective);
-        if (!selector.contains(button)) {
-            selector.querySelector(`[data-perspective="${button.dataset.perspective}"]`).focus({ preventScroll: true });
-            document.getElementById('home').scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth' });
-        }
     }));
 
     // Standard: compose actual array operations, in the order shown by the code.
@@ -78,44 +72,6 @@
     document.querySelector('[data-pipeline-shuffle]').addEventListener('click', () => {
         values = Array.from({ length: 6 }, () => Math.floor(Math.random() * 19) + 1); renderPipeline();
     });
-
-    // AI: batch gradient descent for logistic regression. Labels come from visitors.
-    let model, samples;
-    const plot = document.querySelector('[data-ai-plot]');
-    const classInput = document.getElementById('aiClass');
-    const cells = Array.from({ length: 30 }, (_, index) => {
-        const button = document.createElement('button'); button.type = 'button';
-        button.dataset.x = (index % 6) / 5 * 2 - 1;
-        button.dataset.y = 1 - Math.floor(index / 6) / 4 * 2;
-        button.addEventListener('click', () => {
-            const label = Number(classInput.value);
-            if (samples.get(index) === label) samples.delete(index); else samples.set(index, label);
-            renderAI();
-        });
-        return button;
-    });
-    plot.replaceChildren(...cells);
-    function resetAI() {
-        model = models.classifier();
-        samples = new Map([[0, 0], [1, 0], [6, 0], [12, 0], [18, 0], [24, 0], [5, 1], [11, 1], [17, 1], [23, 1], [28, 1], [29, 1]]);
-        renderAI();
-    }
-    const points = () => [...samples].map(([index, label]) => ({ x: Number(cells[index].dataset.x), y: Number(cells[index].dataset.y), label }));
-    function renderAI() {
-        cells.forEach((cell, index) => {
-            const label = samples.get(index), predicted = model.predict(Number(cell.dataset.x), Number(cell.dataset.y));
-            cell.textContent = label === undefined ? '' : label ? 'B' : 'A';
-            cell.dataset.label = label === undefined ? '' : String(label);
-            cell.style.setProperty('--prediction', `${Math.round(predicted * 100)}%`);
-            cell.setAttribute('aria-label', text('demo_ai_cell', { x: index % 6 + 1, y: Math.floor(index / 6) + 1, label: label === undefined ? text('demo_ai_empty') : label ? 'B' : 'A' }));
-        });
-        document.querySelector('[data-ai-epochs]').textContent = model.epochs;
-        const accuracy = model.accuracy(points());
-        document.querySelector('[data-ai-accuracy]').textContent = accuracy === null ? '—' : Math.round(accuracy * 100) + '%';
-        document.querySelector('[data-ai-train]').disabled = samples.size === 0;
-    }
-    document.querySelector('[data-ai-train]').addEventListener('click', () => { model.train(points()); renderAI(); });
-    document.querySelector('[data-ai-reset]').addEventListener('click', resetAI);
 
     // Backend: route, controller and repository execute locally; stages explain the trace.
     const routeInput = document.getElementById('demoRoute');
@@ -159,57 +115,11 @@
     });
     document.addEventListener('visibilitychange', () => { if (document.hidden) stopRequest(); });
 
-    // UI/UX: values directly control the rendered component and generated CSS.
-    const radius = document.getElementById('demoRadius'), space = document.getElementById('demoSpace');
-    const preview = document.querySelector('[data-ui-preview]');
-    let arrangement = 'grid', clicked = false;
-    function renderUI() {
-        preview.style.setProperty('--component-radius', `${radius.value}px`);
-        preview.style.setProperty('--component-space', `${space.value}px`);
-        preview.dataset.arrangement = arrangement;
-        document.getElementById('radiusValue').textContent = `${radius.value}px`;
-        document.getElementById('spaceValue').textContent = `${space.value}px`;
-        document.querySelector('[data-ui-code]').textContent = `.card {\n  border-radius: ${radius.value}px;\n  padding: ${space.value}px;\n  display: ${arrangement === 'grid' ? 'grid' : 'flex'};\n}`;
-        document.querySelector('[data-ui-try]').textContent = text(clicked ? 'demo_ui_clicked' : 'demo_ui_button');
-    }
-    [radius, space].forEach(input => input.addEventListener('input', renderUI));
-    document.querySelectorAll('[data-ui-layout]').forEach(button => button.addEventListener('click', () => {
-        arrangement = button.dataset.uiLayout;
-        document.querySelectorAll('[data-ui-layout]').forEach(node => node.setAttribute('aria-pressed', String(node === button)));
-        renderUI();
-    }));
-    document.querySelector('[data-ui-try]').addEventListener('click', () => { clicked = !clicked; renderUI(); });
-
-    // Developer tools: JSON.parse and JSON.stringify, never eval or execution.
-    const source = document.getElementById('jsonSource');
-    const originalJSON = models.formatJSON(source.value).formatted || source.value;
-    source.value = originalJSON;
-    let jsonResult = null;
-    function renderJSON() {
-        const message = document.querySelector('[data-json-status]');
-        message.textContent = jsonResult ? text(jsonResult.ok ? 'demo_tools_valid' : 'demo_tools_invalid', jsonResult) : text('demo_tools_ready');
-        message.dataset.error = String(jsonResult?.ok === false);
-        document.querySelectorAll('[data-check]').forEach(node => { node.dataset.state = jsonResult ? jsonResult.ok ? 'done' : 'error' : ''; });
-    }
-    function runJSON() {
-        jsonResult = models.formatJSON(source.value);
-        if (jsonResult.ok) source.value = jsonResult.formatted;
-        renderJSON();
-    }
-    document.querySelector('[data-json-run]').addEventListener('click', runJSON);
-    document.querySelector('[data-json-break]').addEventListener('click', () => { source.value = originalJSON.slice(0, -1); runJSON(); });
-    document.querySelector('[data-json-reset]').addEventListener('click', () => { source.value = originalJSON; jsonResult = null; renderJSON(); });
-    source.addEventListener('input', () => { jsonResult = null; renderJSON(); });
-    source.addEventListener('keydown', event => {
-        if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); runJSON(); }
-    });
-
     document.addEventListener('portfolio:languagechange', () => {
-        note.textContent = text(`mode_${mode}_note`);
-        renderAI(); renderUI(); renderJSON(); renderRequestStatus();
+        renderRequestStatus();
         if (status.textContent) status.textContent = text('mode_changed', { mode: text(`mode_${mode}`) });
     });
     selector.hidden = false;
-    renderPipeline(); resetAI(); renderUI(); renderJSON(); renderRequestStatus();
+    renderPipeline(); renderRequestStatus();
     select(mode, false);
 })();
