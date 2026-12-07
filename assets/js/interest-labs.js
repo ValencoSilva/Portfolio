@@ -112,29 +112,46 @@
     window.addEventListener('resize', resizeNPC, { passive: true });
     reduced.addEventListener('change', stopNPC);
 
-    // Interface lab: the same portfolio card, with a real wireframe and CSS tokens.
+    // Independent component preview: hue, spacing, radius and alignment are real CSS.
     const component = document.querySelector('[data-studio-component]');
     const workspace = document.querySelector('[data-studio-workspace]');
-    const palettes = { violet: '#6530d6', coral: '#a43754', ocean: '#006579' };
-    const studio = { view: 'design', palette: 'violet', density: 'comfortable', align: 'left' };
+    const sliders = [...document.querySelectorAll('[data-studio-slider]')];
+    const wireframe = document.getElementById('studioWireframe');
+    const nickname = document.getElementById('studioNickname');
+    const feedback = document.querySelector('[data-studio-feedback]');
+    const studio = { hue:255, space:20, radius:15, align:'left', view:'design' };
+    let testedName = null;
     function toHex(color) {
         return '#' + color.match(/[\d.]+/g).slice(0, 3).map(value => Math.round(Number(value)).toString(16).padStart(2, '0')).join('');
     }
     function renderStudio() {
-        const accent = palettes[studio.palette], space = studio.density === 'compact' ? 10 : 16;
+        const accent = `hsl(${studio.hue} 74% 38%)`;
         workspace.dataset.view = studio.view; component.dataset.align = studio.align;
-        component.style.setProperty('--studio-accent', accent); component.style.setProperty('--studio-space', space + 'px');
-        const actionStyle = getComputedStyle(component.querySelector('.studio-action'));
-        const ratio = models.contrast(toHex(actionStyle.color), toHex(actionStyle.backgroundColor));
+        component.style.setProperty('--studio-accent', accent);
+        component.style.setProperty('--studio-space', studio.space + 'px');
+        component.style.setProperty('--studio-radius', studio.radius + 'px');
+        const action = component.querySelector('.studio-action');
+        const background = toHex(getComputedStyle(action).backgroundColor);
+        const ink = models.contrast(background, '#ffffff') >= models.contrast(background, '#000000') ? '#ffffff' : '#000000';
+        component.style.setProperty('--studio-ink', ink);
+        const actionStyle = getComputedStyle(action);
+        const ratio = models.contrast(toHex(actionStyle.color), background);
         document.querySelector('[data-studio-contrast]').textContent = ratio.toFixed(2) + ':1 · ' + (ratio >= 4.5 ? text('ui2_pass') : 'AA —');
-        document.querySelector('[data-studio-code]').textContent = `.card { padding: ${space}px; text-align: ${studio.align}; }\n.button { background: ${studio.view === 'wireframe' ? 'var(--bg-soft)' : accent}; }`;
-        for (const key of ['view','palette','density','align']) document.querySelectorAll(`[data-studio-${key}]`).forEach(button => {
-            button.setAttribute('aria-pressed', String(button.dataset[`studio${key[0].toUpperCase() + key.slice(1)}`] === studio[key]));
+        document.querySelector('[data-studio-code]').textContent = `.component {\n  padding: ${studio.space}px;\n  border-radius: ${studio.view === 'wireframe' ? 0 : studio.radius}px;\n  text-align: ${studio.align};\n}\n.button { background: ${studio.view === 'wireframe' ? 'var(--bg-soft)' : accent}; }`;
+        sliders.forEach(input => {
+            const key = input.dataset.studioSlider;
+            document.querySelector(`[data-studio-value="${key}"]`).textContent = studio[key] + (key === 'hue' ? '°' : ' px');
+            input.style.setProperty('--range-progress', ((studio[key] - Number(input.min)) / (Number(input.max) - Number(input.min)) * 100) + '%');
         });
+        document.querySelectorAll('[data-studio-align]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.studioAlign === studio.align)));
+        feedback.hidden = testedName === null;
+        if (testedName !== null) feedback.textContent = text('ui3_tested', {name:testedName || text('ui3_visitor')});
     }
-    for (const key of ['view','palette','density','align']) document.querySelectorAll(`[data-studio-${key}]`).forEach(button => button.addEventListener('click', () => {
-        studio[key] = button.getAttribute(`data-studio-${key}`); renderStudio();
-    }));
+    sliders.forEach(input => input.addEventListener('input', () => { studio[input.dataset.studioSlider] = Number(input.value); renderStudio(); }));
+    document.querySelectorAll('[data-studio-align]').forEach(button => button.addEventListener('click', () => { studio.align = button.dataset.studioAlign; renderStudio(); }));
+    wireframe.addEventListener('change', () => { studio.view = wireframe.checked ? 'wireframe' : 'design'; renderStudio(); });
+    component.addEventListener('submit', event => { event.preventDefault(); testedName = nickname.value.trim(); renderStudio(); });
+    nickname.addEventListener('input', () => { testedName = null; renderStudio(); });
     document.addEventListener('portfolio:themechange', renderStudio);
 
     // Git: commits, branch pointers, ancestry and two-parent merges are modeled.

@@ -185,39 +185,22 @@
                         </aside>
                         <aside class="perspective-demo" id="demo-ui" data-demo="ui" aria-labelledby="demo-title-ui" hidden>
                             <header class="demo-heading">
-                                <div><span class="demo-eyebrow">interface.studio</span><h2 data-i18n="ui2_title" id="demo-title-ui">Interface lab</h2></div>
+                                <div><h2 data-i18n="ui2_title" id="demo-title-ui">Interface lab</h2></div>
                                 <svg class="profile-icon" aria-hidden="true"><use href="#profile-icon-layout"></use></svg>
                             </header>
-                            <p data-i18n="ui2_desc" class="demo-description">Explore the same interface as a wireframe or finished design.</p>
-                            <div class="studio-tabs" role="group" data-i18n-aria-label="ui2_title" aria-label="Interface lab"><button type="button" data-studio-view="design" aria-pressed="true"><span data-i18n="ui2_design" >Design</span></button><button type="button" data-studio-view="wireframe" aria-pressed="false"><span data-i18n="ui2_wireframe" >Wireframe</span></button></div>
                             <div class="studio-workspace" data-studio-workspace>
-                                <div class="studio-canvas">
-                                    <div class="studio-measure" aria-hidden="true"><span>↔ auto layout</span><span>320</span></div>
-                                    <div class="studio-component" data-studio-component>
-                                        <div class="studio-avatar" aria-hidden="true">VS</div>
-                                        <span class="studio-role" data-i18n="chip_role">Software &amp; Game Developer</span>
-                                        <h3>Valenco Silva</h3>
-                                        <div class="studio-tech"><span>C#</span><span>C++</span><span>Java</span></div>
-                                        <a href="#projects" class="studio-action" data-i18n="cta_view_projects">View projects</a>
-                                    </div>
-                                </div>
+                                <form class="studio-component" data-studio-component><h3 data-i18n="ui3_title" >Your next checkpoint</h3><p data-i18n="ui3_desc" class="studio-copy">One component. Your style.</p><label for="studioNickname" class="sr-only"><span data-i18n="ui3_nickname" >Nickname (optional)</span></label><input id="studioNickname" class="studio-input" type="text" maxlength="20" autocomplete="off" placeholder="Your nickname" data-i18n-placeholder="ui3_placeholder"><button type="submit" class="studio-action" data-i18n="ui3_try">Try the component</button><p class="studio-feedback" data-studio-feedback role="status" hidden></p></form>
                             </div>
                             <div class="studio-inspector">
-                                <div class="studio-control">
-                                    <span><span data-i18n="ui2_palette" >Palette</span></span>
-                                    <div class="studio-swatches" role="group" data-i18n-aria-label="ui2_palette" aria-label="Palette"><button type="button" data-studio-palette="violet" aria-pressed="true" data-i18n-aria-label="ui2_violet" aria-label="Violet"></button><button type="button" data-studio-palette="coral" aria-pressed="false" data-i18n-aria-label="ui2_coral" aria-label="Coral"></button><button type="button" data-studio-palette="ocean" aria-pressed="false" data-i18n-aria-label="ui2_ocean" aria-label="Ocean"></button></div>
-                                </div>
-                                <div class="studio-control">
-                                    <span><span data-i18n="ui2_density" >Density</span></span>
-                                    <div><button type="button" data-studio-density="comfortable" aria-pressed="true"><span data-i18n="ui2_comfort" >Comfortable</span></button><button type="button" data-studio-density="compact" aria-pressed="false"><span data-i18n="ui2_compact" >Compact</span></button></div>
-                                </div>
+                                <div class="studio-sliders"><label class="studio-slider" for="studioHue"><span data-i18n="ui2_palette" >Palette</span><input id="studioHue" data-studio-slider="hue" type="range" min="0" max="360" value="255"><output for="studioHue" data-studio-value="hue">255°</output></label><label class="studio-slider" for="studioSpace"><span data-i18n="ui3_space" >Spacing</span><input id="studioSpace" data-studio-slider="space" type="range" min="8" max="32" value="20"><output for="studioSpace" data-studio-value="space">20px</output></label><label class="studio-slider" for="studioRadius"><span data-i18n="ui3_radius" >Radius</span><input id="studioRadius" data-studio-slider="radius" type="range" min="0" max="28" value="15"><output for="studioRadius" data-studio-value="radius">15px</output></label></div>
                                 <div class="studio-control">
                                     <span><span data-i18n="ui2_alignment" >Alignment</span></span>
-                                    <div><button type="button" data-studio-align="left" aria-pressed="true"><span data-i18n="ui2_left" >Left</span></button><button type="button" data-studio-align="center" aria-pressed="false"><span data-i18n="ui2_center" >Center</span></button></div>
+                                    <div role="group" data-i18n-aria-label="ui2_alignment" aria-label="Alignment"><button type="button" data-studio-align="left" aria-pressed="true"><span data-i18n="ui2_left" >Left</span></button><button type="button" data-studio-align="center" aria-pressed="false"><span data-i18n="ui2_center" >Center</span></button></div>
                                 </div>
+                                <div class="studio-control"><label class="studio-wireframe" for="studioWireframe"><span data-i18n="ui2_wireframe" >Wireframe</span><input type="checkbox" id="studioWireframe"></label></div>
                             </div>
                             <div class="studio-contrast"><span data-i18n="ui2_contrast" >Button contrast</span><b data-studio-contrast></b></div>
-                            <pre class="demo-code"><code data-studio-code></code></pre>
+                            <details class="studio-css"><summary data-i18n="ui3_css">Inspect CSS</summary><pre class="demo-code"><code data-studio-code></code></pre></details>
                         </aside>
                         <aside class="perspective-demo" id="demo-tools" data-demo="tools" aria-labelledby="demo-title-tools" hidden>
                             <header class="demo-heading">

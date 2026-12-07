@@ -78,7 +78,7 @@ test('Git handles fast-forward, rejects unknown branches, and bounds commit grow
     assert.equal(gitGraph().state().commits.length,1);
 });
 
-test('interface contrast measures actual colors and the supplied palettes pass AA', () => {
+test('contrast utility measures black, white, identical and colored samples', () => {
     assert.equal(contrast('#000000','#ffffff'),21);
     assert.equal(contrast('#333333','#333333'),1);
     for(const color of ['#6530d6','#a43754','#006579']) assert.ok(contrast(color,'#ffffff')>=4.5);

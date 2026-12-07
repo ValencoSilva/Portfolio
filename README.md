@@ -114,8 +114,10 @@ project order remain intact; each mode includes both light and dark palettes.
 - AI is a local NPC state machine: move its target, adjust health/vision and
   inspect patrol, chase and retreat decisions. It is rule-based game AI.
 - Backend retains the explicit local request simulation.
-- UI/UX switches a portfolio card between design and wireframe, changes palette,
-  density and alignment, and calculates contrast from the rendered button colors.
+- UI/UX previews an independent form component with hue, spacing and radius
+  sliders, alignment controls and an optional wireframe checkbox. The submit
+  action only shows local feedback; it never opens projects or sends data.
+  Button text color adapts to the hue; contrast uses the rendered button colors.
 - Developer tools models a Git DAG with branch pointers, fast-forward merges,
   two-parent merges, checkout and a 12-commit bound. It never runs repository commands.
 
